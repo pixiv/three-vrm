@@ -352,7 +352,7 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
 
       if (this.outlineWidthMultiplyTexture && this.outlineWidthMultiplyTexture.isTexture === true) {
         const map = refOutlineWidthMultiplyTexture.context({ getUV: () => this._animatedUVNode });
-        width = width.mul(map.r);
+        width = width.mul(map.g);
       }
 
       const worldNormalLength = length(modelNormalMatrix.mul(normalLocalNormalized));
