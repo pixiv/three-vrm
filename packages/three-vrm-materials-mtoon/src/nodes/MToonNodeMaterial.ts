@@ -12,6 +12,7 @@ import {
   normalLocal,
   normalMap,
   positionLocal,
+  vec2,
   vec3,
   vec4,
 } from 'three/tsl';
@@ -512,7 +513,7 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
 
     if (this.matcapTexture && this.matcapTexture.isTexture === true) {
       const map = refMatcapTexture.context({
-        getUV: () => (matcapUV as THREE.Node<'vec2'>).mul(1.0, -1.0).add(0.0, 1.0),
+        getUV: () => (matcapUV as THREE.Node<'vec2'>).mul(vec2(1.0, -1.0)).add(vec2(0.0, 1.0)),
       });
       return map.rgb.mul(refMatcapFactor.rgb);
     }
