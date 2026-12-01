@@ -1,5 +1,5 @@
 /*!
- * @pixiv/three-vrm v3.6.0
+ * @pixiv/three-vrm v3.6.1
  * VRM file loader for three.js.
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7277,7 +7277,7 @@ export {
   VRMUtils
 };
 /*!
- * @pixiv/three-vrm-core v3.6.0
+ * @pixiv/three-vrm-core v3.6.1
  * The implementation of core features of VRM, for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7285,7 +7285,7 @@ export {
  * https://github.com/pixiv/three-vrm/blob/release/LICENSE
  */
 /*!
- * @pixiv/three-vrm-materials-mtoon v3.6.0
+ * @pixiv/three-vrm-materials-mtoon v3.6.1
  * MToon (toon material) module for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7293,7 +7293,7 @@ export {
  * https://github.com/pixiv/three-vrm/blob/release/LICENSE
  */
 /*!
- * @pixiv/three-vrm-materials-hdr-emissive-multiplier v3.6.0
+ * @pixiv/three-vrm-materials-hdr-emissive-multiplier v3.6.1
  * Support VRMC_hdr_emissiveMultiplier for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7301,7 +7301,7 @@ export {
  * https://github.com/pixiv/three-vrm/blob/release/LICENSE
  */
 /*!
- * @pixiv/three-vrm-materials-v0compat v3.6.0
+ * @pixiv/three-vrm-materials-v0compat v3.6.1
  * VRM0.0 materials compatibility layer plugin for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7309,7 +7309,7 @@ export {
  * https://github.com/pixiv/three-vrm/blob/release/LICENSE
  */
 /*!
- * @pixiv/three-vrm-node-constraint v3.6.0
+ * @pixiv/three-vrm-node-constraint v3.6.1
  * Node constraint module for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.
@@ -7317,7 +7317,7 @@ export {
  * https://github.com/pixiv/three-vrm/blob/release/LICENSE
  */
 /*!
- * @pixiv/three-vrm-springbone v3.6.0
+ * @pixiv/three-vrm-springbone v3.6.1
  * Spring bone module for @pixiv/three-vrm
  *
  * Copyright (c) 2019-2026 pixiv Inc.

@@ -1,8 +1,8 @@
 import * as THREE from 'three/webgpu';
-import { ShaderNodeObject, Swizzable } from 'three/tsl';
 import { MToonLightingModel } from './MToonLightingModel';
 import { MToonMaterialOutlineWidthMode } from '../MToonMaterialOutlineWidthMode';
-import { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters';
+import type { MToonColorNode } from './MToonColorNode';
+import type { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters';
 /**
  * MToon is a material specification that has various features.
  * The spec and implementation are originally founded for Unity engine and this is a port of the material.
@@ -12,7 +12,7 @@ import { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters';
  * See: https://github.com/Santarh/MToon
  */
 export declare class MToonNodeMaterial extends THREE.NodeMaterial {
-    emissiveNode: ShaderNodeObject<THREE.Node> | null;
+    emissiveNode: THREE.Node | null;
     color: THREE.Color;
     map: THREE.Texture | null;
     emissive: THREE.Color;
@@ -42,15 +42,15 @@ export declare class MToonNodeMaterial extends THREE.NodeMaterial {
     uvAnimationScrollYSpeedFactor: number;
     uvAnimationRotationSpeedFactor: number;
     uvAnimationMaskTexture: THREE.Texture | null;
-    shadeColorNode: Swizzable | null;
-    shadingShiftNode: THREE.Node | null;
-    shadingToonyNode: THREE.Node | null;
-    rimLightingMixNode: THREE.Node | null;
-    rimMultiplyNode: THREE.Node | null;
-    matcapNode: THREE.Node | null;
-    parametricRimColorNode: Swizzable | null;
-    parametricRimLiftNode: THREE.Node | null;
-    parametricRimFresnelPowerNode: THREE.Node | null;
+    shadeColorNode: MToonColorNode | null;
+    shadingShiftNode: THREE.Node<'float'> | null;
+    shadingToonyNode: THREE.Node<'float'> | null;
+    rimLightingMixNode: THREE.Node<'float'> | null;
+    rimMultiplyNode: MToonColorNode | null;
+    matcapNode: MToonColorNode | null;
+    parametricRimColorNode: MToonColorNode | null;
+    parametricRimLiftNode: THREE.Node<'float'> | null;
+    parametricRimFresnelPowerNode: THREE.Node<'float'> | null;
     uvAnimationScrollXOffset: number;
     uvAnimationScrollYOffset: number;
     uvAnimationRotationPhase: number;
@@ -66,11 +66,11 @@ export declare class MToonNodeMaterial extends THREE.NodeMaterial {
     setup(builder: THREE.NodeBuilder): void;
     setupDiffuseColor(builder: THREE.NodeBuilder): void;
     setupVariants(): void;
-    setupNormal(): ShaderNodeObject<THREE.Node>;
-    setupNormal(builder?: THREE.NodeBuilder): ShaderNodeObject<THREE.Node>;
+    setupNormal(): THREE.Node<'vec3'>;
+    setupNormal(builder?: THREE.NodeBuilder): THREE.Node<'vec3'>;
     setupLighting(builder: THREE.NodeBuilder): THREE.Node;
-    setupOutput(builder: THREE.NodeBuilder, outputNode: ShaderNodeObject<THREE.Node>): ShaderNodeObject<THREE.Node>;
-    setupPosition(builder: THREE.NodeBuilder): ShaderNodeObject<THREE.Node>;
+    setupOutput(builder: THREE.NodeBuilder, outputNode: THREE.Node<'vec4'>): THREE.Node<'vec4'>;
+    setupPosition(builder: THREE.NodeBuilder): THREE.Node<'vec4'>;
     copy(source: MToonNodeMaterial): this;
     update(delta: number): void;
     private _setupShadeColorNode;

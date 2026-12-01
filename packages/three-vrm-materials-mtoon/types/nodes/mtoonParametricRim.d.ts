@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
-export declare const mtoonParametricRim: THREE.TSL.ShaderNodeFn<[THREE.TSL.ProxiedObject<{
-    parametricRimLift: THREE.TSL.OperatorNodeParameter;
-    parametricRimFresnelPower: THREE.TSL.OperatorNodeParameter;
-    parametricRimColor: THREE.TSL.OperatorNodeParameter;
-}>]>;
+export declare const mtoonParametricRim: THREE.TSL.FnNode<[THREE.TSL.ProxiedObject<{
+    parametricRimLift: THREE.Node<"float">;
+    parametricRimFresnelPower: THREE.Node<"float">;
+    parametricRimColor: THREE.Node<"vec3">;
+}>], THREE.Node<"vec3">>;
