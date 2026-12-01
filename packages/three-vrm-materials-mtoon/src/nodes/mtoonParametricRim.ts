@@ -1,19 +1,19 @@
 import * as THREE from 'three/webgpu';
-import { float, positionView, transformedNormalView } from 'three/tsl';
-import { FnCompat } from './utils/FnCompat';
+import { float, Fn, positionView } from 'three/tsl';
+import { normalViewCompat } from './normalViewCompat';
 
-export const mtoonParametricRim = FnCompat(
+export const mtoonParametricRim = Fn(
   ({
     parametricRimLift,
     parametricRimFresnelPower,
     parametricRimColor,
   }: {
-    parametricRimLift: THREE.TSL.OperatorNodeParameter;
-    parametricRimFresnelPower: THREE.TSL.OperatorNodeParameter;
-    parametricRimColor: THREE.TSL.OperatorNodeParameter;
+    parametricRimLift: THREE.Node<'float'>;
+    parametricRimFresnelPower: THREE.Node<'float'>;
+    parametricRimColor: THREE.Node<'vec3'>;
   }) => {
     const viewDir = positionView.normalize();
-    const dotNV = transformedNormalView.dot(viewDir.negate());
+    const dotNV = normalViewCompat.dot(viewDir.negate());
 
     const rim = float(1.0).sub(dotNV).add(parametricRimLift).clamp().pow(parametricRimFresnelPower);
 
