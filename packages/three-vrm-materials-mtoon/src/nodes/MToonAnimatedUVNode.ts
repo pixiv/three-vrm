@@ -20,7 +20,7 @@ export class MToonAnimatedUVNode extends THREE.TempNode {
     let uvAnimationMask: THREE.Node<'float'> = float(1.0);
 
     if (this.hasMaskTexture) {
-      uvAnimationMask = vec4(refUVAnimationMaskTexture).context({ getUV: () => uv() }).r;
+      uvAnimationMask = vec4(refUVAnimationMaskTexture).context({ getUV: () => uv() }).b;
     }
 
     let animatedUv: THREE.Node<'vec2'> = uv();
