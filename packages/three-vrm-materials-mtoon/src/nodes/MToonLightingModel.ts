@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
-import { BRDF_Lambert, diffuseColor, float, Fn, mix, transformedNormalView, vec3 } from 'three/tsl';
+import { BRDF_Lambert, diffuseColor, float, Fn, mix, vec3 } from 'three/tsl';
+import { normalViewCompat } from './normalViewCompat';
 import {
   matcap,
   parametricRim,
@@ -50,7 +51,7 @@ export class MToonLightingModel extends THREE.LightingModel {
   }
 
   direct({ lightDirection, lightColor, reflectedLight }: THREE.LightingModelDirectInput) {
-    const dotNL = transformedNormalView.dot(lightDirection as THREE.Node<'vec3'>).clamp(-1.0, 1.0);
+    const dotNL = normalViewCompat.dot(lightDirection as THREE.Node<'vec3'>).clamp(-1.0, 1.0);
 
     // toon diffuse
     const shading = getShading({

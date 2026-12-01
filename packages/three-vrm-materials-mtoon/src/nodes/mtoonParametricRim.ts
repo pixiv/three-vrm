@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
-import { float, Fn, modelViewPosition, transformedNormalView } from 'three/tsl';
+import { float, Fn, modelViewPosition } from 'three/tsl';
+import { normalViewCompat } from './normalViewCompat';
 
 export const mtoonParametricRim = Fn(
   ({
@@ -12,7 +13,7 @@ export const mtoonParametricRim = Fn(
     parametricRimColor: THREE.Node<'vec3'>;
   }) => {
     const viewDir = modelViewPosition.normalize();
-    const dotNV = transformedNormalView.dot(viewDir.negate());
+    const dotNV = normalViewCompat.dot(viewDir.negate());
 
     const rim = float(1.0).sub(dotNV).add(parametricRimLift).clamp().pow(parametricRimFresnelPower);
 
