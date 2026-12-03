@@ -17,7 +17,7 @@ import {
   vec4,
 } from 'three/tsl';
 
-import { MToonLightingModel } from './MToonLightingModel';
+import { MToonLightingModel } from './MToonLightingModel.js';
 import {
   rimLightingMix,
   matcap,
@@ -26,7 +26,7 @@ import {
   shadingToony,
   rimMultiply,
   parametricRim,
-} from './propertyNodes';
+} from './propertyNodes.js';
 import {
   refColor,
   refEmissive,
@@ -52,12 +52,12 @@ import {
   refShadingShiftTexture,
   refShadingShiftTextureScale,
   refShadingToonyFactor,
-} from './materialReferences';
-import { MToonAnimatedUVNode } from './MToonAnimatedUVNode';
-import { MToonMaterialOutlineWidthMode } from '../MToonMaterialOutlineWidthMode';
-import type { MToonColorNode } from './MToonColorNode';
-import type { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters';
-import { mtoonParametricRim } from './mtoonParametricRim';
+} from './materialReferences.js';
+import { MToonAnimatedUVNode } from './MToonAnimatedUVNode.js';
+import { MToonMaterialOutlineWidthMode } from '../MToonMaterialOutlineWidthMode.js';
+import type { MToonColorNode } from './MToonColorNode.js';
+import type { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters.js';
+import { mtoonParametricRim } from './mtoonParametricRim.js';
 
 /**
  * MToon is a material specification that has various features.

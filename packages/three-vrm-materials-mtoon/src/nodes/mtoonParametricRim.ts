@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { float, Fn, positionView } from 'three/tsl';
-import { normalViewCompat } from './normalViewCompat';
+import { normalViewCompat } from './normalViewCompat.js';
 
 export const mtoonParametricRim = Fn(
   ({

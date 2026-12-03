@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { VRMSpringBoneLimit } from '../VRMSpringBoneLimit';
-import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint';
-import { VRMSpringBoneLimitCone } from '../VRMSpringBoneLimitCone';
-import { LimitConeBufferGeometry } from './utils/LimitConeBufferGeometry';
-import { LimitBufferGeometry } from './utils/LimitBufferGeometry';
-import { VRMSpringBoneLimitHinge } from '../VRMSpringBoneLimitHinge';
-import { LimitHingeBufferGeometry } from './utils/LimitHingeBufferGeometry';
-import { VRMSpringBoneLimitSpherical } from '../VRMSpringBoneLimitSpherical';
-import { LimitSphericalBufferGeometry } from './utils/LimitSphericalBufferGeometry';
+import { VRMSpringBoneLimit } from '../VRMSpringBoneLimit.js';
+import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint.js';
+import { VRMSpringBoneLimitCone } from '../VRMSpringBoneLimitCone.js';
+import { LimitConeBufferGeometry } from './utils/LimitConeBufferGeometry.js';
+import { LimitBufferGeometry } from './utils/LimitBufferGeometry.js';
+import { VRMSpringBoneLimitHinge } from '../VRMSpringBoneLimitHinge.js';
+import { LimitHingeBufferGeometry } from './utils/LimitHingeBufferGeometry.js';
+import { VRMSpringBoneLimitSpherical } from '../VRMSpringBoneLimitSpherical.js';
+import { LimitSphericalBufferGeometry } from './utils/LimitSphericalBufferGeometry.js';
 
 const _vec3WorldPosition = /*@__PURE__*/ new THREE.Vector3();
 const _vec3Scale = /*@__PURE__*/ new THREE.Vector3();

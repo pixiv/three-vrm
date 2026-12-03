@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { BRDF_Lambert, diffuseColor, float, Fn, mix, vec3 } from 'three/tsl';
-import { normalViewCompat } from './normalViewCompat';
+import { normalViewCompat } from './normalViewCompat.js';
 import {
   matcap,
   parametricRim,
@@ -9,7 +9,7 @@ import {
   shadeColor,
   shadingShift,
   shadingToony,
-} from './propertyNodes';
+} from './propertyNodes.js';
 
 const linearstep = Fn(({ a, b, t }: { a: THREE.Node<'float'>; b: THREE.Node<'float'>; t: THREE.Node<'float'> }) => {
   const top = t.sub(a);

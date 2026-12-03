@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
-import type { VRMSpringBoneColliderHelper } from './helpers/VRMSpringBoneColliderHelper';
-import type { VRMSpringBoneJointHelper } from './helpers/VRMSpringBoneJointHelper';
-import type { VRMSpringBoneLimitHelper } from './helpers/VRMSpringBoneLimitHelper';
+import type { VRMSpringBoneColliderHelper } from './helpers/VRMSpringBoneColliderHelper.js';
+import type { VRMSpringBoneJointHelper } from './helpers/VRMSpringBoneJointHelper.js';
+import type { VRMSpringBoneLimitHelper } from './helpers/VRMSpringBoneLimitHelper.js';
 
 export interface VRMSpringBoneLoaderPluginOptions {
   /**

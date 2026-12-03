@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { Matrix4InverseCache } from './utils/Matrix4InverseCache';
-import { getWorldQuaternionLite } from './utils/getWorldQuaternionLite';
-import type { VRMSpringBoneColliderGroup } from './VRMSpringBoneColliderGroup';
-import type { VRMSpringBoneJointSettings } from './VRMSpringBoneJointSettings';
+import { Matrix4InverseCache } from './utils/Matrix4InverseCache.js';
+import { getWorldQuaternionLite } from './utils/getWorldQuaternionLite.js';
+import type { VRMSpringBoneColliderGroup } from './VRMSpringBoneColliderGroup.js';
+import type { VRMSpringBoneJointSettings } from './VRMSpringBoneJointSettings.js';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import type { VRMSpringBoneManager } from './VRMSpringBoneManager';
-import { VRMSpringBoneLimit } from './VRMSpringBoneLimit';
+import type { VRMSpringBoneManager } from './VRMSpringBoneManager.js';
+import { VRMSpringBoneLimit } from './VRMSpringBoneLimit.js';
 
 // based on
 // http://rocketjump.skr.jp/unity3d/109/

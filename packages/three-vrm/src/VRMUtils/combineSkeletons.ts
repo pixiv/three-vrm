@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { attributeGetComponentCompat } from '../utils/attributeGetComponentCompat';
-import { attributeSetComponentCompat } from '../utils/attributeSetComponentCompat';
+import { attributeGetComponentCompat } from '../utils/attributeGetComponentCompat.js';
+import { attributeSetComponentCompat } from '../utils/attributeSetComponentCompat.js';
 
 /**
  * Traverses the given object and combines the skeletons of skinned meshes.

@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import type { MToonColorNode } from './MToonColorNode';
+import type { MToonColorNode } from './MToonColorNode.js';
 
 export interface MToonNodeMaterialParameters extends THREE.ShaderMaterialParameters {
   transparentWithZWrite?: boolean;
