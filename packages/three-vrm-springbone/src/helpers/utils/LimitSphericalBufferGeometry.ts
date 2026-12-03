@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { LimitBufferGeometry } from './LimitBufferGeometry';
-import { VRMSpringBoneLimitSpherical } from '../../VRMSpringBoneLimitSpherical';
+import { LimitBufferGeometry } from './LimitBufferGeometry.js';
+import { VRMSpringBoneLimitSpherical } from '../../VRMSpringBoneLimitSpherical.js';
 
 const ARC_SEGMENTS = 17;
 

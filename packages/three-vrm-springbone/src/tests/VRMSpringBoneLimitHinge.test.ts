@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMSpringBoneLimitHinge } from '../VRMSpringBoneLimitHinge';
-import './matchers/toBeCloseToVector3';
+import { VRMSpringBoneLimitHinge } from '../VRMSpringBoneLimitHinge.js';
+import './matchers/toBeCloseToVector3.js';
 
 const SQRT3 = Math.sqrt(3.0);
 

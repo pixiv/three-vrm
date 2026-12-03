@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneLimit } from './VRMSpringBoneLimit';
+import { VRMSpringBoneLimit } from './VRMSpringBoneLimit.js';
 
 const SINGULARITY_EPSILON = Math.sqrt(Number.EPSILON);
 

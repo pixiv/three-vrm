@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { attributeGetComponentCompat } from '../utils/attributeGetComponentCompat';
-import { attributeSetComponentCompat } from '../utils/attributeSetComponentCompat';
+import { attributeGetComponentCompat } from '../utils/attributeGetComponentCompat.js';
+import { attributeSetComponentCompat } from '../utils/attributeSetComponentCompat.js';
 
 /**
  * Traverse the given object and remove unnecessarily bound joints from every `THREE.SkinnedMesh`.

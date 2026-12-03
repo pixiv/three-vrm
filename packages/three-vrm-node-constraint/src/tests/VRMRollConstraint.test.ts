@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMRollConstraint } from '../VRMRollConstraint';
-import './matchers/toBeCloseToQuaternion';
+import { VRMRollConstraint } from '../VRMRollConstraint.js';
+import './matchers/toBeCloseToQuaternion.js';
 
 /**
  * No rotation

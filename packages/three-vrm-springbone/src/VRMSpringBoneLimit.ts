@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import type { VRMSpringBoneJoint } from './VRMSpringBoneJoint';
-import type { VRMSpringBoneLimitHelper } from './helpers/VRMSpringBoneLimitHelper';
+import type { VRMSpringBoneJoint } from './VRMSpringBoneJoint.js';
+import type { VRMSpringBoneLimitHelper } from './helpers/VRMSpringBoneLimitHelper.js';
 
 const VEC3_POSITIVE_X = /*@__PURE__*/ new THREE.Vector3(1, 0, 0);
 const VEC3_POSITIVE_Y = /*@__PURE__*/ new THREE.Vector3(0, 1, 0);

@@ -1,9 +1,9 @@
-import { combineMorphs } from './combineMorphs';
-import { combineSkeletons } from './combineSkeletons';
-import { deepDispose } from './deepDispose';
-import { removeUnnecessaryJoints } from './removeUnnecessaryJoints';
-import { removeUnnecessaryVertices } from './removeUnnecessaryVertices';
-import { rotateVRM0 } from './rotateVRM0';
+import { combineMorphs } from './combineMorphs.js';
+import { combineSkeletons } from './combineSkeletons.js';
+import { deepDispose } from './deepDispose.js';
+import { removeUnnecessaryJoints } from './removeUnnecessaryJoints.js';
+import { removeUnnecessaryVertices } from './removeUnnecessaryVertices.js';
+import { rotateVRM0 } from './rotateVRM0.js';
 
 export class VRMUtils {
   private constructor() {

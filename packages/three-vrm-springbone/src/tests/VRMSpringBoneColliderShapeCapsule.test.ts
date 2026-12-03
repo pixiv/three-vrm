@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMSpringBoneColliderShapeCapsule } from '../VRMSpringBoneColliderShapeCapsule';
-import './matchers/toBeCloseToArray';
-import './matchers/toBeCloseToVector3';
+import { VRMSpringBoneColliderShapeCapsule } from '../VRMSpringBoneColliderShapeCapsule.js';
+import './matchers/toBeCloseToArray.js';
+import './matchers/toBeCloseToVector3.js';
 
 describe('VRMSpringBoneColliderShapeCapsule', () => {
   it('must be instantiated properly', () => {
