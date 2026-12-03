@@ -327,7 +327,7 @@ function reorganizeMorphAttributes(
     newMorphAttributes[attributeName][morphIndex] = new BufferAttribute(newAttributeArray, itemSize, normalized);
   }
 
-  // Zero absolute targets still move vertices to the origin.
+  // Discard morph attributes if the targets are relative and all deltas are zero
   const discardMorphs = newGeometry.morphTargetsRelative && allMorphsAreZero;
   newGeometry.morphAttributes = discardMorphs ? {} : newMorphAttributes;
 }
