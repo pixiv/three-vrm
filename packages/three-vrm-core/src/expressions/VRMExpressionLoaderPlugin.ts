@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { gltfExtractPrimitivesFromNode } from '../utils/gltfExtractPrimitivesFromNode';
 import { VRMExpression } from './VRMExpression';
+import type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions';
 import { VRMExpressionManager } from './VRMExpressionManager';
 import { v0ExpressionMaterialColorMap } from './VRMExpressionMaterialColorType';
 import { VRMExpressionMaterialColorBind } from './VRMExpressionMaterialColorBind';
@@ -45,13 +46,21 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
 
   public readonly parser: GLTFParser;
 
+  /**
+   * Whether VRM 0.x `unknown` groups named `Surprised` are loaded as the `surprised` preset.
+   * See {@link VRMExpressionLoaderPluginOptions.migrateV0Surprised}.
+   */
+  public readonly migrateV0Surprised: boolean;
+
   public get name(): string {
     // We should use the extension name instead but we have multiple plugins for an extension...
     return 'VRMExpressionLoaderPlugin';
   }
 
-  public constructor(parser: GLTFParser) {
+  public constructor(parser: GLTFParser, options?: VRMExpressionLoaderPluginOptions) {
     this.parser = parser;
+
+    this.migrateV0Surprised = options?.migrateV0Surprised ?? false;
   }
 
   public async afterRoot(gltf: GLTF): Promise<void> {
@@ -262,15 +271,11 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
     await Promise.all(
       schemaBlendShapeGroups.map(async (schemaGroup) => {
         const v0PresetName = schemaGroup.presetName;
-        // Match the VRM 0.x name identifier and UniVRM's preset migration for unknown groups.
-        const presetKey = v0PresetName === 'unknown' ? schemaGroup.name?.toLowerCase() : v0PresetName;
-        const presetMap = VRMExpressionLoaderPlugin.v0v1PresetNameMap;
-        let v1PresetName: VRMExpressionPresetName | undefined;
+        let v1PresetName: VRMExpressionPresetName | null =
+          (v0PresetName != null && VRMExpressionLoaderPlugin.v0v1PresetNameMap[v0PresetName]) || null;
 
-        if (v0PresetName === 'unknown' && presetKey === 'surprised') {
+        if (this.migrateV0Surprised && v0PresetName === 'unknown' && schemaGroup.name?.toLowerCase() === 'surprised') {
           v1PresetName = 'surprised';
-        } else if (presetKey != null && Object.prototype.hasOwnProperty.call(presetMap, presetKey)) {
-          v1PresetName = presetMap[presetKey as V0VRM.BlendShapePresetName];
         }
 
         const name = v1PresetName ?? schemaGroup.name;
