@@ -1,6 +1,7 @@
 export { VRMExpression } from './VRMExpression';
 export type { VRMExpressionBind } from './VRMExpressionBind';
 export { VRMExpressionLoaderPlugin } from './VRMExpressionLoaderPlugin';
+export type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions';
 export { VRMExpressionManager } from './VRMExpressionManager';
 export { VRMExpressionMaterialColorBind } from './VRMExpressionMaterialColorBind';
 export { VRMExpressionMaterialColorType } from './VRMExpressionMaterialColorType';

@@ -40,8 +40,9 @@ export class VRMLoaderPlugin implements GLTFLoaderPlugin {
 
     const helperRoot = options?.helperRoot;
     const autoUpdateHumanBones = options?.autoUpdateHumanBones;
+    const migrateV0Surprised = options?.migrateV0Surprised;
 
-    this.expressionPlugin = options?.expressionPlugin ?? new VRMExpressionLoaderPlugin(parser);
+    this.expressionPlugin = options?.expressionPlugin ?? new VRMExpressionLoaderPlugin(parser, { migrateV0Surprised });
     this.firstPersonPlugin = options?.firstPersonPlugin ?? new VRMFirstPersonLoaderPlugin(parser);
     this.humanoidPlugin =
       options?.humanoidPlugin ??
