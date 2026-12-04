@@ -46,10 +46,6 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
 
   public readonly parser: GLTFParser;
 
-  /**
-   * Whether VRM 0.x `unknown` groups named `Surprised` are loaded as the `surprised` preset.
-   * See {@link VRMExpressionLoaderPluginOptions.migrateV0Surprised}.
-   */
   public readonly migrateV0Surprised: boolean;
 
   public get name(): string {
