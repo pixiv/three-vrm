@@ -38,4 +38,13 @@ export interface VRMLoaderPluginOptions {
    * @default true
    */
   autoUpdateHumanBones?: boolean;
+
+  /**
+   * Whether VRM 0.x `unknown` expressions named `Surprised` are loaded as the VRM 1.0 `surprised` preset.
+   * Will be ignored if you use a custom {@link expressionPlugin}.
+   * `false` by default.
+   *
+   * @default false
+   */
+  migrateV0Surprised?: boolean;
 }
