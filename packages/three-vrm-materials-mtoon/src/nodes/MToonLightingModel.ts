@@ -61,27 +61,41 @@ function splitShadow(
   lightColor: THREE.Node<'vec3'>,
   builder: THREE.NodeBuilder,
 ): { lightColor: THREE.Node<'vec3'>; shadow: THREE.Node<'float'> } {
-  const hasShadow =
-    lightNode != null &&
-    lightNode.shadowNode != null &&
-    lightNode.baseColorNode != null &&
-    lightNode.colorNode !== lightNode.baseColorNode &&
-    !(builder.context as { getShadow?: unknown }).getShadow;
+  const baseColorNode = lightNode?.baseColorNode;
+  const shadowNode = lightNode?.shadowNode;
 
-  if (!hasShadow) {
+  if (
+    lightNode == null ||
+    baseColorNode == null ||
+    shadowNode == null ||
+    lightNode.colorNode === baseColorNode || // no shadow applied for this object
+    (builder.context as { getShadow?: unknown }).getShadow // keep the custom shadow
+  ) {
     return { lightColor, shadow: float(1.0) };
   }
 
-  const shadowedColorNode = lightNode.colorNode;
-  lightNode.colorNode = lightNode.baseColorNode!;
-  const unshadowed = lightNode.setupDirect(builder)?.lightColor as THREE.Node<'vec3'> | undefined;
-  lightNode.colorNode = shadowedColorNode;
+  // Three.js already set `colorNode` to `baseColorNode * shadowNode`
+  // before its initial call to `setupDirect`
+  const savedColorNode = lightNode.colorNode;
+  let unshadowedLightColor: THREE.Node<'vec3'> | undefined;
 
-  if (unshadowed == null) {
+  try {
+    // Re-run setupDirect with the pre-shadow color
+    // The result still includes distance falloff, spot attenuation, and projected maps
+    lightNode.colorNode = baseColorNode;
+    unshadowedLightColor = lightNode.setupDirect(builder)?.lightColor as THREE.Node<'vec3'> | undefined;
+  } finally {
+    lightNode.colorNode = savedColorNode;
+  }
+
+  if (unshadowedLightColor == null) {
     return { lightColor, shadow: float(1.0) };
   }
 
-  return { lightColor: unshadowed, shadow: lightNode.shadowNode as THREE.Node<'float'> };
+  return {
+    lightColor: unshadowedLightColor,
+    shadow: shadowNode as THREE.Node<'float'>,
+  };
 }
 
 export class MToonLightingModel extends THREE.LightingModel {
