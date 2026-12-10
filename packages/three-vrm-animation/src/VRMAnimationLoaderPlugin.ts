@@ -29,6 +29,7 @@ interface VRMAnimationLoaderPluginNodeMap {
 
 type VRMAnimationLoaderPluginWorldMatrixMap = Map<VRMHumanBoneName | 'hipsParent', THREE.Matrix4>;
 
+// TODO: This can be removed once this has been merged: https://github.com/three-types/three-ts-types/pull/2717
 type KeyframeTrackWithInterpolant = THREE.KeyframeTrack & {
   createInterpolant: (result?: THREE.TypedArray) => THREE.Interpolant;
 };
