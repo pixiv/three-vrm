@@ -91,14 +91,14 @@ export class MToonLightingModel extends THREE.LightingModel {
 
   indirectSpecular(builder: THREE.NodeBuilder) {
     const context = builder.context as THREE.LightingContext;
-    const { reflectedLight } = context;
+    const { irradiance, reflectedLight } = context;
 
     // rim
     (reflectedLight.indirectSpecular as THREE.Node<'vec3'>).addAssign(
       parametricRim
         .add(matcap)
         .mul(rimMultiply)
-        .mul(mix(vec3(1.0), vec3(0.0), rimLightingMix)),
+        .mul(mix(vec3(1.0), BRDF_Lambert({ diffuseColor: irradiance as THREE.Node<'vec3'> }), rimLightingMix)),
     );
   }
 }
