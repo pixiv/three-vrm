@@ -45,6 +45,7 @@ const getDiffuse = Fn(({ shading, lightColor }: { shading: THREE.Node<'float'>; 
 
 /**
  * Shadow related members of AnalyticLightNode, which are not in @types/three
+ * TODO: Add these members to the upstream three-ts-types side
  */
 type AnalyticLightNodeWithShadow = THREE.AnalyticLightNode<THREE.Light> & {
   colorNode: THREE.Node;
