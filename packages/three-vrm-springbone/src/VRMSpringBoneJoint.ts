@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { Matrix4InverseCache } from './utils/Matrix4InverseCache';
 import { getWorldQuaternionLite } from './utils/getWorldQuaternionLite';
 import type { VRMSpringBoneColliderGroup } from './VRMSpringBoneColliderGroup';
 import type { VRMSpringBoneJointSettings } from './VRMSpringBoneJointSettings';
@@ -10,6 +9,12 @@ import { VRMSpringBoneLimit } from './VRMSpringBoneLimit';
 // based on
 // http://rocketjump.skr.jp/unity3d/109/
 // https://github.com/dwango/UniVRM/blob/master/Scripts/SpringBone/VRMSpringBone.cs
+
+/**
+ * The inverse world matrix of each center, shared by every joint that uses the center.
+ * `matrixWorld` is the world matrix that `inverse` was computed from.
+ */
+const centerInverseCaches = new WeakMap<THREE.Object3D, { matrixWorld: THREE.Matrix4; inverse: THREE.Matrix4 }>();
 
 const IDENTITY_MATRIX4 = new THREE.Matrix4();
 
@@ -134,21 +139,7 @@ export class VRMSpringBoneJoint {
     return this._center;
   }
   public set center(center: THREE.Object3D | null) {
-    // uninstall inverse cache
-    if (this._center?.userData.inverseCacheProxy) {
-      (this._center.userData.inverseCacheProxy as Matrix4InverseCache).revert();
-      delete this._center.userData.inverseCacheProxy;
-    }
-
-    // change the center
     this._center = center;
-
-    // install inverse cache
-    if (this._center) {
-      if (!this._center.userData.inverseCacheProxy) {
-        this._center.userData.inverseCacheProxy = new Matrix4InverseCache(this._center.matrixWorld);
-      }
-    }
   }
 
   /**
@@ -377,6 +368,21 @@ export class VRMSpringBoneJoint {
    * Create a matrix that converts world space into center space.
    */
   private _getMatrixWorldToCenter(): THREE.Matrix4 {
-    return this._center ? (this._center.userData.inverseCacheProxy as Matrix4InverseCache).inverse : IDENTITY_MATRIX4;
+    const center = this._center;
+    if (center == null) {
+      return IDENTITY_MATRIX4;
+    }
+
+    // Recompute the inverse only when the center's world matrix has changed since the last call.
+    let cache = centerInverseCaches.get(center);
+    if (cache == null) {
+      cache = { matrixWorld: center.matrixWorld.clone(), inverse: center.matrixWorld.clone().invert() };
+      centerInverseCaches.set(center, cache);
+    } else if (!cache.matrixWorld.equals(center.matrixWorld)) {
+      cache.matrixWorld.copy(center.matrixWorld);
+      cache.inverse.copy(center.matrixWorld).invert();
+    }
+
+    return cache.inverse;
   }
 }
