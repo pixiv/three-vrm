@@ -50,6 +50,14 @@ export class VRMExpressionMaterialColorBind implements VRMExpressionBind {
       rimColor: ['parametricRimColorFactor', null],
       shadeColor: ['shadeColorFactor', null],
     },
+    isMToonNodeMaterial: {
+      color: ['color', 'opacity'],
+      emissionColor: ['emissive', null],
+      outlineColor: ['outlineColorFactor', null],
+      matcapColor: ['matcapFactor', null],
+      rimColor: ['parametricRimColorFactor', null],
+      shadeColor: ['shadeColorFactor', null],
+    },
   };
 
   /**
