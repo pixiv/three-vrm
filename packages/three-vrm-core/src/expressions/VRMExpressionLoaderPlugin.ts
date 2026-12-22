@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { gltfExtractPrimitivesFromNode } from '../utils/gltfExtractPrimitivesFromNode.js';
 import { VRMExpression } from './VRMExpression.js';
+import type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions.js';
 import { VRMExpressionManager } from './VRMExpressionManager.js';
 import { v0ExpressionMaterialColorMap } from './VRMExpressionMaterialColorType.js';
 import { VRMExpressionMaterialColorBind } from './VRMExpressionMaterialColorBind.js';
@@ -45,13 +46,17 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
 
   public readonly parser: GLTFParser;
 
+  public readonly migrateV0Surprised: boolean;
+
   public get name(): string {
     // We should use the extension name instead but we have multiple plugins for an extension...
     return 'VRMExpressionLoaderPlugin';
   }
 
-  public constructor(parser: GLTFParser) {
+  public constructor(parser: GLTFParser, options?: VRMExpressionLoaderPluginOptions) {
     this.parser = parser;
+
+    this.migrateV0Surprised = options?.migrateV0Surprised ?? false;
   }
 
   public async afterRoot(gltf: GLTF): Promise<void> {
@@ -262,8 +267,13 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
     await Promise.all(
       schemaBlendShapeGroups.map(async (schemaGroup) => {
         const v0PresetName = schemaGroup.presetName;
-        const v1PresetName =
+        let v1PresetName: VRMExpressionPresetName | null =
           (v0PresetName != null && VRMExpressionLoaderPlugin.v0v1PresetNameMap[v0PresetName]) || null;
+
+        if (this.migrateV0Surprised && v0PresetName === 'unknown' && schemaGroup.name?.toLowerCase() === 'surprised') {
+          v1PresetName = 'surprised';
+        }
+
         const name = v1PresetName ?? schemaGroup.name;
 
         if (name == null) {

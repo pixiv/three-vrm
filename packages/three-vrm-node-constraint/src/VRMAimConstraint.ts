@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { decomposePosition } from './utils/decomposePosition.js';
 import { decomposeRotation } from './utils/decomposeRotation.js';
-import { quatInvertCompat } from './utils/quatInvertCompat.js';
 import { VRMNodeConstraint } from './VRMNodeConstraint.js';
 
 const _v3A = new THREE.Vector3();
@@ -84,7 +83,7 @@ export class VRMAimConstraint extends VRMNodeConstraint {
     const invDstParentWorldQuat = _quatB.identity();
     if (this.destination.parent) {
       decomposeRotation(this.destination.parent.matrixWorld, dstParentWorldQuat);
-      quatInvertCompat(invDstParentWorldQuat.copy(dstParentWorldQuat));
+      invDstParentWorldQuat.copy(dstParentWorldQuat).invert();
     }
 
     // calculate from-to vectors in world coord

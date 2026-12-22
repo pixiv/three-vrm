@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { quatInvertCompat } from '../utils/quatInvertCompat.js';
 import type { VRMHumanBone } from './VRMHumanBone.js';
 import type { VRMHumanBones } from './VRMHumanBones.js';
 import type { VRMHumanBoneName } from './VRMHumanBoneName.js';
@@ -91,7 +90,7 @@ export class VRMRig {
         _v3A.fromArray(restState.position).negate();
       }
       if (restState?.rotation) {
-        quatInvertCompat(_quatA.fromArray(restState.rotation));
+        _quatA.fromArray(restState.rotation).invert();
       }
 
       // Get the position / rotation from the node

@@ -1,3 +1,8 @@
+/**
+ * @module
+ * @mergeModuleWith <project>
+ */
+
 export { VRM } from './VRM.js';
 export { VRMLoaderPlugin } from './VRMLoaderPlugin.js';
 export type { VRMLoaderPluginOptions } from './VRMLoaderPluginOptions.js';
