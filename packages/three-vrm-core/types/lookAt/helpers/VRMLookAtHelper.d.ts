@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMLookAt } from '../VRMLookAt';
+import { VRMLookAt } from '../VRMLookAt.js';
 export declare class VRMLookAtHelper extends THREE.Group {
     readonly vrmLookAt: VRMLookAt;
     private readonly _meshYaw;

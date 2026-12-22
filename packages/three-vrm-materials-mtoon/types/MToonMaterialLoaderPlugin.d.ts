@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import * as V1MToonSchema from '@pixiv/types-vrmc-materials-mtoon-1.0';
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { MToonMaterialParameters } from './MToonMaterialParameters';
-import type { MToonMaterialLoaderPluginOptions } from './MToonMaterialLoaderPluginOptions';
-import type { MToonMaterialDebugMode } from './MToonMaterialDebugMode';
+import type { MToonMaterialParameters } from './MToonMaterialParameters.js';
+import type { MToonMaterialLoaderPluginOptions } from './MToonMaterialLoaderPluginOptions.js';
+import type { MToonMaterialDebugMode } from './MToonMaterialDebugMode.js';
 /**
  * A loader plugin of {@link GLTFLoader} for the extension `VRMC_materials_mtoon`.
  *

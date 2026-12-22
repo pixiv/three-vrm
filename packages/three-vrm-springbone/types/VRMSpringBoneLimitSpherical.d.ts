@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneLimit } from './VRMSpringBoneLimit';
+import { VRMSpringBoneLimit } from './VRMSpringBoneLimit.js';
 /**
  * Represents the spherical limit of a spring bone defined in `VRMC_springBone_limit`.
  */

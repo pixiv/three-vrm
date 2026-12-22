@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { MToonMaterialDebugMode } from './MToonMaterialDebugMode';
-import { MToonMaterialOutlineWidthMode } from './MToonMaterialOutlineWidthMode';
-import type { MToonMaterialParameters } from './MToonMaterialParameters';
+import { MToonMaterialDebugMode } from './MToonMaterialDebugMode.js';
+import { MToonMaterialOutlineWidthMode } from './MToonMaterialOutlineWidthMode.js';
+import type { MToonMaterialParameters } from './MToonMaterialParameters.js';
 /**
  * MToon is a material specification that has various features.
  * The spec and implementation are originally founded for Unity engine and this is a port of the material.

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint';
+import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint.js';
 export declare class VRMSpringBoneJointHelper extends THREE.Group {
     readonly springBone: VRMSpringBoneJoint;
     private readonly _geometry;

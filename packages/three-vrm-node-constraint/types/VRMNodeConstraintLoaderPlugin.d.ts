@@ -1,11 +1,11 @@
 import type * as ConstraintSchema from '@pixiv/types-vrmc-node-constraint-1.0';
 import type * as THREE from 'three';
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { VRMNodeConstraintLoaderPluginOptions } from './VRMNodeConstraintLoaderPluginOptions';
-import { VRMNodeConstraintManager } from './VRMNodeConstraintManager';
-import { VRMRotationConstraint } from './VRMRotationConstraint';
-import { VRMAimConstraint } from './VRMAimConstraint';
-import { VRMRollConstraint } from './VRMRollConstraint';
+import type { VRMNodeConstraintLoaderPluginOptions } from './VRMNodeConstraintLoaderPluginOptions.js';
+import { VRMNodeConstraintManager } from './VRMNodeConstraintManager.js';
+import { VRMRotationConstraint } from './VRMRotationConstraint.js';
+import { VRMAimConstraint } from './VRMAimConstraint.js';
+import { VRMRollConstraint } from './VRMRollConstraint.js';
 export declare class VRMNodeConstraintLoaderPlugin implements GLTFLoaderPlugin {
     static readonly EXTENSION_NAME = "VRMC_node_constraint";
     /**

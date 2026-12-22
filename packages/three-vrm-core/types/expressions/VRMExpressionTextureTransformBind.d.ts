@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { VRMExpressionBind } from './VRMExpressionBind';
+import type { VRMExpressionBind } from './VRMExpressionBind.js';
 /**
  * A bind of expression influences to texture transforms.
  */

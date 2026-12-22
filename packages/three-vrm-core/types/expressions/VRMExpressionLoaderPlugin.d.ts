@@ -1,6 +1,7 @@
 import type * as V0VRM from '@pixiv/types-vrm-0.0';
 import { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { VRMExpressionPresetName } from './VRMExpressionPresetName';
+import type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions.js';
+import { VRMExpressionPresetName } from './VRMExpressionPresetName.js';
 /**
  * A plugin of GLTFLoader that imports a {@link VRMExpressionManager} from a VRM extension of a GLTF.
  */
@@ -9,8 +10,9 @@ export declare class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
         [v0Name in V0VRM.BlendShapePresetName]?: VRMExpressionPresetName;
     };
     readonly parser: GLTFParser;
+    readonly migrateV0Surprised: boolean;
     get name(): string;
-    constructor(parser: GLTFParser);
+    constructor(parser: GLTFParser, options?: VRMExpressionLoaderPluginOptions);
     afterRoot(gltf: GLTF): Promise<void>;
     /**
      * Import a {@link VRMExpressionManager} from a VRM.

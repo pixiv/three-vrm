@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { VRMSpringBoneLoaderPluginOptions } from './VRMSpringBoneLoaderPluginOptions';
+import type { VRMSpringBoneLoaderPluginOptions } from './VRMSpringBoneLoaderPluginOptions.js';
 export declare class VRMSpringBoneLoaderPlugin implements GLTFLoaderPlugin {
     static readonly EXTENSION_NAME = "VRMC_springBone";
     /**

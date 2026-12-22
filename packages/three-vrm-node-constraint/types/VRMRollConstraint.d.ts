@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMNodeConstraint } from './VRMNodeConstraint';
+import { VRMNodeConstraint } from './VRMNodeConstraint.js';
 /**
  * A constraint that transfers a rotation around one axis of a source.
  *

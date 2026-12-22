@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { LimitBufferGeometry } from './LimitBufferGeometry';
-import { VRMSpringBoneLimitCone } from '../../VRMSpringBoneLimitCone';
+import { LimitBufferGeometry } from './LimitBufferGeometry.js';
+import { VRMSpringBoneLimitCone } from '../../VRMSpringBoneLimitCone.js';
 export declare class LimitConeBufferGeometry extends THREE.BufferGeometry implements LimitBufferGeometry {
     private readonly _attrPos;
     private readonly _attrIndex;

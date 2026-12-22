@@ -1,5 +1,5 @@
-import type { VRMFirstPersonMeshAnnotation } from './VRMFirstPersonMeshAnnotation';
-import type { VRMHumanoid } from '../humanoid';
+import type { VRMFirstPersonMeshAnnotation } from './VRMFirstPersonMeshAnnotation.js';
+import type { VRMHumanoid } from '../humanoid/index.js';
 export declare class VRMFirstPerson {
     /**
      * A default camera layer for `FirstPersonOnly` layer.

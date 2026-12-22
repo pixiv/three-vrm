@@ -1,5 +1,5 @@
 import { GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MToonMaterialParameters } from './MToonMaterialParameters';
+import { MToonMaterialParameters } from './MToonMaterialParameters.js';
 /**
  * MaterialParameters hates `undefined`. This helper automatically rejects assign of these `undefined`.
  * It also handles asynchronous process of textures.

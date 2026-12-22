@@ -1,4 +1,4 @@
-import type { VRMNodeConstraint } from './VRMNodeConstraint';
+import type { VRMNodeConstraint } from './VRMNodeConstraint.js';
 export declare class VRMNodeConstraintManager {
     private _constraints;
     get constraints(): Set<VRMNodeConstraint>;

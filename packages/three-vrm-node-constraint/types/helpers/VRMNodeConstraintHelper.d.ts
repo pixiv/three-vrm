@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMNodeConstraint } from '../VRMNodeConstraint';
+import { VRMNodeConstraint } from '../VRMNodeConstraint.js';
 export declare class VRMNodeConstraintHelper extends THREE.Group {
     readonly constraint: VRMNodeConstraint;
     private _line;

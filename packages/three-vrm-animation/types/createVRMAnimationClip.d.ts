@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { VRMCore, VRMExpressionManager, VRMExpressionPresetName, VRMHumanBoneName, VRMHumanoid } from '@pixiv/three-vrm-core';
-import type { VRMAnimation } from './VRMAnimation';
+import type { VRMAnimation } from './VRMAnimation.js';
 export declare function createVRMAnimationHumanoidTracks(vrmAnimation: VRMAnimation, humanoid: VRMHumanoid, metaVersion: '0' | '1'): {
     translation: Map<'hips', THREE.VectorKeyframeTrack>;
     rotation: Map<VRMHumanBoneName, THREE.QuaternionKeyframeTrack>;

@@ -1,4 +1,4 @@
-import { VRMHumanBoneName } from './VRMHumanBoneName';
+import { VRMHumanBoneName } from './VRMHumanBoneName.js';
 /**
  * An object that maps from {@link VRMHumanBoneName} to its parent {@link VRMHumanBoneName}.
  *

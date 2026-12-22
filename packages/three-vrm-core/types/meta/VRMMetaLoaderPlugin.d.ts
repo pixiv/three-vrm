@@ -1,5 +1,5 @@
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { VRMMetaLoaderPluginOptions } from './VRMMetaLoaderPluginOptions';
+import type { VRMMetaLoaderPluginOptions } from './VRMMetaLoaderPluginOptions.js';
 /**
  * A plugin of GLTFLoader that imports a {@link VRM1Meta} from a VRM extension of a GLTF.
  */

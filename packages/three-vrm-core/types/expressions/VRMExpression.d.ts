@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { VRMExpressionBind } from './VRMExpressionBind';
-import type { VRMExpressionOverrideType } from './VRMExpressionOverrideType';
+import { VRMExpressionBind } from './VRMExpressionBind.js';
+import type { VRMExpressionOverrideType } from './VRMExpressionOverrideType.js';
 export declare class VRMExpression extends THREE.Object3D {
     /**
      * Name of this expression.

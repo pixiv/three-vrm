@@ -1,4 +1,4 @@
-import { VRMHumanBoneName } from './VRMHumanBoneName';
+import { VRMHumanBoneName } from './VRMHumanBoneName.js';
 /**
  * The list of {@link VRMHumanBoneName}. Dependency aware.
  */

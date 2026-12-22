@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { VRMHumanoid } from '../humanoid';
-import type { VRMLookAtApplier } from './VRMLookAtApplier';
+import { VRMHumanoid } from '../humanoid/index.js';
+import type { VRMLookAtApplier } from './VRMLookAtApplier.js';
 /**
  * A class controls eye gaze movements of a VRM.
  */

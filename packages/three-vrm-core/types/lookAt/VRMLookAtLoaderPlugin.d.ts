@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { VRMLookAtLoaderPluginOptions } from './VRMLookAtLoaderPluginOptions';
+import type { VRMLookAtLoaderPluginOptions } from './VRMLookAtLoaderPluginOptions.js';
 /**
  * A plugin of GLTFLoader that imports a {@link VRMLookAt} from a VRM extension of a GLTF.
  */

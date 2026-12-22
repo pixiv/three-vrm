@@ -1,8 +1,8 @@
 import * as THREE from 'three/webgpu';
-import { MToonLightingModel } from './MToonLightingModel';
-import { MToonMaterialOutlineWidthMode } from '../MToonMaterialOutlineWidthMode';
-import type { MToonColorNode } from './MToonColorNode';
-import type { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters';
+import { MToonLightingModel } from './MToonLightingModel.js';
+import { MToonMaterialOutlineWidthMode } from '../MToonMaterialOutlineWidthMode.js';
+import type { MToonColorNode } from './MToonColorNode.js';
+import type { MToonNodeMaterialParameters } from './MToonNodeMaterialParameters.js';
 /**
  * MToon is a material specification that has various features.
  * The spec and implementation are originally founded for Unity engine and this is a port of the material.

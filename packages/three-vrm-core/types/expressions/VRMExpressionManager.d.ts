@@ -1,5 +1,5 @@
-import { VRMExpressionPresetName } from './VRMExpressionPresetName';
-import type { VRMExpression } from './VRMExpression';
+import { VRMExpressionPresetName } from './VRMExpressionPresetName.js';
+import type { VRMExpression } from './VRMExpression.js';
 export declare class VRMExpressionManager {
     /**
      * A set of name or preset name of expressions that will be overridden by {@link VRMExpression.overrideBlink}.

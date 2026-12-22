@@ -1,4 +1,4 @@
-export { createVRMAnimationHumanoidTracks, createVRMAnimationExpressionTracks, createVRMAnimationLookAtTrack, createVRMAnimationClip, } from './createVRMAnimationClip';
-export { VRMAnimation } from './VRMAnimation';
-export { VRMAnimationLoaderPlugin } from './VRMAnimationLoaderPlugin';
-export { VRMLookAtQuaternionProxy } from './VRMLookAtQuaternionProxy';
+export { createVRMAnimationHumanoidTracks, createVRMAnimationExpressionTracks, createVRMAnimationLookAtTrack, createVRMAnimationClip, } from './createVRMAnimationClip.js';
+export { VRMAnimation } from './VRMAnimation.js';
+export { VRMAnimationLoaderPlugin } from './VRMAnimationLoaderPlugin.js';
+export { VRMLookAtQuaternionProxy } from './VRMLookAtQuaternionProxy.js';

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import type { VRMSpringBoneColliderGroup } from './VRMSpringBoneColliderGroup';
-import type { VRMSpringBoneJointSettings } from './VRMSpringBoneJointSettings';
-import { VRMSpringBoneLimit } from './VRMSpringBoneLimit';
+import type { VRMSpringBoneColliderGroup } from './VRMSpringBoneColliderGroup.js';
+import type { VRMSpringBoneJointSettings } from './VRMSpringBoneJointSettings.js';
+import { VRMSpringBoneLimit } from './VRMSpringBoneLimit.js';
 /**
  * A class represents a single joint of a spring bone.
  * It should be managed by a {@link VRMSpringBoneManager}.

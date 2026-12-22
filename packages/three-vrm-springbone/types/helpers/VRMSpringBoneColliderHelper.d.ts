@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneCollider } from '../VRMSpringBoneCollider';
+import { VRMSpringBoneCollider } from '../VRMSpringBoneCollider.js';
 export declare class VRMSpringBoneColliderHelper extends THREE.Group {
     readonly collider: VRMSpringBoneCollider;
     private readonly _geometry;

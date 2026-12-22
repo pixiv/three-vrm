@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneJoint } from '../../VRMSpringBoneJoint';
+import { VRMSpringBoneJoint } from '../../VRMSpringBoneJoint.js';
 export declare class SpringBoneBufferGeometry extends THREE.BufferGeometry {
     worldScale: number;
     private readonly _attrPos;

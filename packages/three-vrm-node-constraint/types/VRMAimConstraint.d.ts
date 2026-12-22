@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMNodeConstraint } from './VRMNodeConstraint';
+import { VRMNodeConstraint } from './VRMNodeConstraint.js';
 /**
  * A constraint that makes it look at a source object.
  *

@@ -6,7 +6,7 @@ import { VRMMaterialsHDREmissiveMultiplierLoaderPlugin } from '@pixiv/three-vrm-
 import { VRMMaterialsV0CompatPlugin } from '@pixiv/three-vrm-materials-v0compat';
 import { VRMNodeConstraintLoaderPlugin } from '@pixiv/three-vrm-node-constraint';
 import { VRMSpringBoneLoaderPlugin } from '@pixiv/three-vrm-springbone';
-import { VRMLoaderPluginOptions } from './VRMLoaderPluginOptions';
+import { VRMLoaderPluginOptions } from './VRMLoaderPluginOptions.js';
 export declare class VRMLoaderPlugin implements GLTFLoaderPlugin {
     readonly parser: GLTFParser;
     readonly expressionPlugin: VRMExpressionLoaderPlugin;

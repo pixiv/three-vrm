@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMSpringBoneColliderShape } from './VRMSpringBoneColliderShape';
+import { VRMSpringBoneColliderShape } from './VRMSpringBoneColliderShape.js';
 export declare class VRMSpringBoneColliderShapePlane extends VRMSpringBoneColliderShape {
     get type(): 'plane';
     /**

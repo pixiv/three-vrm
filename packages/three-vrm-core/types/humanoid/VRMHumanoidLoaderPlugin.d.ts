@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 import type { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { VRMHumanoidLoaderPluginOptions } from './VRMHumanoidLoaderPluginOptions';
+import { VRMHumanoidLoaderPluginOptions } from './VRMHumanoidLoaderPluginOptions.js';
 /**
  * A plugin of GLTFLoader that imports a {@link VRMHumanoid} from a VRM extension of a GLTF.
  */

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { VRMHumanBoneName, VRMHumanBones } from '.';
-import { VRMRig } from './VRMRig';
+import { VRMHumanBoneName, VRMHumanBones } from './index.js';
+import { VRMRig } from './VRMRig.js';
 /**
  * A class represents the normalized Rig of a VRM.
  */

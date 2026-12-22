@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { VRMSpringBoneLimit } from '../VRMSpringBoneLimit';
-import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint';
+import { VRMSpringBoneLimit } from '../VRMSpringBoneLimit.js';
+import { VRMSpringBoneJoint } from '../VRMSpringBoneJoint.js';
 export declare class VRMSpringBoneLimitHelper extends THREE.Group {
     readonly limit: VRMSpringBoneLimit;
     readonly joint: VRMSpringBoneJoint;

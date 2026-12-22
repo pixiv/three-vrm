@@ -1,5 +1,5 @@
 import type * as THREE from 'three';
-import type { MToonMaterialDebugMode } from './MToonMaterialDebugMode';
+import type { MToonMaterialDebugMode } from './MToonMaterialDebugMode.js';
 export interface MToonMaterialLoaderPluginOptions {
     /**
      * The type of the material that the loader plugin will generate.
