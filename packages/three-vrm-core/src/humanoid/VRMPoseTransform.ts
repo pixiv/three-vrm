@@ -1,8 +1,6 @@
-import type { VRMPose } from './VRMPose.js';
-
 /**
- * Represents a transform of a single bone of {@link VRMPose}.
- * Both `position` and `rotation` are optional.
+ * Represents the local transform of a single bone in a pose.
+ * Each component is optional.
  */
 export interface VRMPoseTransform {
   /**
@@ -15,4 +13,9 @@ export interface VRMPoseTransform {
    * Note that it's a quaternion.
    */
   rotation?: [number, number, number, number];
+
+  /**
+   * Scale of the transform.
+   */
+  scale?: [number, number, number];
 }
