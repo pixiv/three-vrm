@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { calcAzimuthAltitude } from '../calcAzimuthAltitude';
+import { calcAzimuthAltitude } from '../calcAzimuthAltitude.js';
 
 describe('calcAzimuthAltitude', () => {
   it('processes a vector means azimuth = 0, altitude = 0', () => {

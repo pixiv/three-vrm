@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMNodeConstraintManager } from '../VRMNodeConstraintManager';
-import { VRMMockedConstraint } from './VRMMockedConstraint';
+import { VRMNodeConstraintManager } from '../VRMNodeConstraintManager.js';
+import { VRMMockedConstraint } from './VRMMockedConstraint.js';
 
 describe('VRMNodeConstraintManager', () => {
   let manager: VRMNodeConstraintManager;

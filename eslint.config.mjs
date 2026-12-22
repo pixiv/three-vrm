@@ -73,6 +73,19 @@ export default tseslint.config(
   },
 
   {
+    files: ['packages/*/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          regex: /^(?!.*\.(?:js|vert|frag)$)\.{1,2}(?:\/|$)/.source,
+          caseSensitive: true,
+          message: 'Use explicit .js paths for relative JavaScript modules.',
+        }],
+      }],
+    },
+  },
+
+  {
     files: ['packages/*/examples/**/*.{js,html}'],
     extends: [
       eslint.configs.recommended,
