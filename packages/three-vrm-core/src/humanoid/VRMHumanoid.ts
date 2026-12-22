@@ -289,7 +289,9 @@ export class VRMHumanoid {
   /**
    * Update the humanoid component.
    *
-   * If {@link autoUpdateHumanBones} is `true`, it transfers the pose of normalized human bones to raw human bones.
+   * If {@link autoUpdateHumanBones} is `true`, it transfers the position, rotation, and scale of
+   * normalized human bones to raw human bones. Non-uniform scale is approximated by the change
+   * in length along each raw bone's rest axes.
    */
   public update(): void {
     if (this.autoUpdateHumanBones) {

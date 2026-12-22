@@ -5,6 +5,7 @@ import type { VRMHumanBoneName } from './VRMHumanBoneName';
 import type { VRMPose } from './VRMPose';
 
 const _v3A = new THREE.Vector3();
+const _v3B = new THREE.Vector3();
 const _quatA = new THREE.Quaternion();
 
 /**
@@ -58,6 +59,7 @@ export class VRMRig {
       pose[vrmBoneName] = {
         position: _v3A.toArray() as [number, number, number],
         rotation: _quatA.toArray() as [number, number, number, number],
+        scale: node.scale.toArray() as [number, number, number],
       };
     });
 
@@ -81,27 +83,29 @@ export class VRMRig {
         return;
       }
 
-      // Take a diff from restPose
-      _v3A.set(0, 0, 0);
-      _quatA.identity();
-
       const restState = this.restPose[boneName];
+
+      _v3A.set(0, 0, 0);
       if (restState?.position) {
-        _v3A.fromArray(restState.position).negate();
+        _v3A.fromArray(restState.position);
       }
+      _v3A.subVectors(node.position, _v3A);
+      const position = _v3A.toArray() as [number, number, number];
+
+      _quatA.identity();
       if (restState?.rotation) {
         _quatA.fromArray(restState.rotation).invert();
       }
-
-      // Get the position / rotation from the node
-      _v3A.add(node.position);
       _quatA.premultiply(node.quaternion);
+      const rotation = _quatA.toArray() as [number, number, number, number];
 
-      // Convert to raw arrays
-      pose[boneName] = {
-        position: _v3A.toArray() as [number, number, number],
-        rotation: _quatA.toArray() as [number, number, number, number],
-      };
+      _v3B.copy(node.scale);
+      if (restState?.scale) {
+        _v3B.divide(_v3A.fromArray(restState.scale));
+      }
+      const scale = _v3B.toArray() as [number, number, number];
+
+      pose[boneName] = { position, rotation, scale };
     });
 
     return pose;
@@ -147,6 +151,14 @@ export class VRMRig {
           node.quaternion.multiply(_quatA.fromArray(restState.rotation));
         }
       }
+
+      if (state?.scale) {
+        node.scale.fromArray(state.scale);
+
+        if (restState.scale) {
+          node.scale.multiply(_v3A.fromArray(restState.scale));
+        }
+      }
     });
   }
 
@@ -167,6 +179,10 @@ export class VRMRig {
 
       if (rest?.rotation) {
         node.quaternion.fromArray(rest.rotation);
+      }
+
+      if (rest?.scale) {
+        node.scale.fromArray(rest.scale);
       }
     });
   }
