@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMSpringBoneLimitSpherical } from '../VRMSpringBoneLimitSpherical';
-import './matchers/toBeCloseToVector3';
+import { VRMSpringBoneLimitSpherical } from '../VRMSpringBoneLimitSpherical.js';
+import './matchers/toBeCloseToVector3.js';
 
 const IDENTITY_ROTATION = new THREE.Quaternion();
 const POSITIVE_X = new THREE.Vector3(1.0, 0.0, 0.0);

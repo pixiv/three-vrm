@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { VRMExpression } from '../VRMExpression';
-import { VRMExpressionManager } from '../VRMExpressionManager';
+import { VRMExpression } from '../VRMExpression.js';
+import { VRMExpressionManager } from '../VRMExpressionManager.js';
 
 describe('VRMExpressionManager', () => {
   afterEach(() => {

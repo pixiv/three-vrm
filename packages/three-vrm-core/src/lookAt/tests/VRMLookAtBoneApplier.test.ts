@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { VRMHumanBoneName, VRMHumanBoneParentMap, VRMHumanBones, VRMHumanoid } from '../../humanoid';
-import { VRMLookAtBoneApplier } from '../VRMLookAtBoneApplier';
-import { VRMLookAtRangeMap } from '../VRMLookAtRangeMap';
-import '../../tests/matchers/toBeCloseToQuaternion';
+import { VRMHumanBoneName, VRMHumanBoneParentMap, VRMHumanBones, VRMHumanoid } from '../../humanoid/index.js';
+import { VRMLookAtBoneApplier } from '../VRMLookAtBoneApplier.js';
+import { VRMLookAtRangeMap } from '../VRMLookAtRangeMap.js';
+import '../../tests/matchers/toBeCloseToQuaternion.js';
 
 // This is not a proper test!
 // We are currently looking for a solution for an issue under the specific case

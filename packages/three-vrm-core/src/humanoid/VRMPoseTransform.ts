@@ -1,4 +1,4 @@
-import type { VRMPose } from './VRMPose';
+import type { VRMPose } from './VRMPose.js';
 
 /**
  * Represents a transform of a single bone of {@link VRMPose}.

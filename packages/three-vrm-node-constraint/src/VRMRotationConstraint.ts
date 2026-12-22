@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { VRMNodeConstraint } from './VRMNodeConstraint';
+import { VRMNodeConstraint } from './VRMNodeConstraint.js';
 
 const _quatA = new THREE.Quaternion();
 const _quatB = new THREE.Quaternion();
