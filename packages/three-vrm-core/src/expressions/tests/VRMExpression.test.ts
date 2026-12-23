@@ -27,6 +27,14 @@ describe('VRMExpression', () => {
       expect(expression.outputWeight).toBe(0.64);
     });
 
+    it('returns a value in the range of [0.0, 1.0] even if the weight is out of the range', () => {
+      expression.weight = 1.5;
+      expect(expression.outputWeight).toBe(1.0);
+
+      expression.weight = -0.5;
+      expect(expression.outputWeight).toBe(0.0);
+    });
+
     it('returns 0.0 if the expression is binary and the weight is less than 0.5', () => {
       expression.isBinary = true;
       expression.weight = 0.3;

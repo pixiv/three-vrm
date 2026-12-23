@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { saturate } from '../utils/saturate.js';
 import { VRMExpressionBind } from './VRMExpressionBind.js';
 import type { VRMExpressionOverrideType } from './VRMExpressionOverrideType.js';
 import type { VRMExpressionManager } from './VRMExpressionManager.js';
@@ -99,13 +100,14 @@ export class VRMExpression extends THREE.Object3D {
 
   /**
    * An output weight of this expression, considering the {@link isBinary}.
+   * It is always in the range of `[0.0, 1.0]`.
    */
   public get outputWeight(): number {
     if (this.isBinary) {
       return this.weight > 0.5 ? 1.0 : 0.0;
     }
 
-    return this.weight;
+    return saturate(this.weight);
   }
 
   constructor(expressionName: string) {
