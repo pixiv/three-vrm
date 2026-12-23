@@ -3,7 +3,7 @@ import { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/G
 import { GLTF as GLTFSchema } from '@gltf-transform/core';
 import { VRMCVRMAnimation } from '@pixiv/types-vrmc-vrm-animation-1.0';
 import type { VRMHumanBoneName } from '@pixiv/three-vrm-core';
-import { VRMExpressionPresetName, VRMHumanBoneParentMap } from '@pixiv/three-vrm-core';
+import { VRMExpressionPresetName } from '@pixiv/three-vrm-core';
 import { VRMAnimation } from './VRMAnimation.js';
 import { arrayChunk } from './utils/arrayChunk.js';
 
@@ -27,7 +27,7 @@ interface VRMAnimationLoaderPluginNodeMap {
   lookAtIndex: number | null;
 }
 
-type VRMAnimationLoaderPluginWorldMatrixMap = Map<VRMHumanBoneName | 'hipsParent', THREE.Matrix4>;
+type VRMAnimationLoaderPluginWorldMatrixMap = Map<VRMHumanBoneName | `${VRMHumanBoneName}Parent`, THREE.Matrix4>;
 
 // TODO: This can be removed once this has been merged: https://github.com/three-types/three-ts-types/pull/2717
 type KeyframeTrackWithInterpolant = THREE.KeyframeTrack & {
@@ -172,10 +172,7 @@ export class VRMAnimationLoaderPlugin implements GLTFLoaderPlugin {
       if (node != null) {
         const threeNode = threeNodes[node];
         worldMatrixMap.set(boneName as VRMHumanBoneName, threeNode.matrixWorld);
-
-        if (boneName === 'hips') {
-          worldMatrixMap.set('hipsParent', threeNode.parent?.matrixWorld ?? MAT4_IDENTITY);
-        }
+        worldMatrixMap.set(`${boneName as VRMHumanBoneName}Parent`, threeNode.parent?.matrixWorld ?? MAT4_IDENTITY);
       }
     }
 
@@ -206,14 +203,6 @@ export class VRMAnimationLoaderPlugin implements GLTFLoaderPlugin {
       // humanoid
       const boneName = nodeMap.humanoidIndexToName.get(node);
       if (boneName != null) {
-        let parentBoneName: VRMHumanBoneName | 'hipsParent' | null = VRMHumanBoneParentMap[boneName];
-        while (parentBoneName != null && worldMatrixMap.get(parentBoneName) == null) {
-          parentBoneName = VRMHumanBoneParentMap[parentBoneName];
-        }
-        if (parentBoneName == null) {
-          parentBoneName = 'hipsParent';
-        }
-
         if (path === 'translation') {
           if (boneName !== 'hips') {
             console.warn(
@@ -237,7 +226,7 @@ export class VRMAnimationLoaderPlugin implements GLTFLoaderPlugin {
           //    = p * a * c^-1 * p^-1
 
           const worldMatrix = worldMatrixMap.get(boneName)!;
-          const parentWorldMatrix = worldMatrixMap.get(parentBoneName)!;
+          const parentWorldMatrix = worldMatrixMap.get(`${boneName}Parent`)!;
 
           worldMatrix.decompose(_v3A, _quatA, _v3A);
           _quatA.invert();
