@@ -384,12 +384,21 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
     // the ordinary position setup
     const ret = super.setupPosition(builder) as THREE.Node<'vec4'>;
 
-    // anti z-fighting
-    // TODO: We might want to address this via glPolygonOffset instead?
-    ret.z.add(ret.w.mul(1e-6));
-
     // revert the positionNode
     this.positionNode = tempPositionNode;
+
+    return ret;
+  }
+
+  public setupModelViewProjection(builder?: THREE.NodeBuilder): THREE.Node<'vec4'> {
+    const ret = super.setupModelViewProjection() as THREE.Node<'vec4'>;
+
+    // anti z-fighting
+    // TODO: We might want to address this via glPolygonOffset instead?
+    if (this.isOutline && this.outlineWidthMode !== MToonMaterialOutlineWidthMode.None) {
+      const depthOffset = builder?.renderer.reversedDepthBuffer ? -1e-6 : 1e-6;
+      return vec4(ret.xy, ret.z.add(ret.w.mul(depthOffset)), ret.w);
+    }
 
     return ret;
   }
