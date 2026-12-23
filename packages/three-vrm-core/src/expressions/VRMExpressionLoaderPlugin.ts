@@ -158,19 +158,19 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
             return;
           }
 
-          const primitives = (await gltfExtractPrimitivesFromNode(gltf, bind.node))!;
+          const primitives = await gltfExtractPrimitivesFromNode(gltf, bind.node);
           const morphTargetIndex = bind.index;
 
           // check if the mesh has the target morph target
           if (
-            !primitives.every(
+            !primitives?.every(
               (primitive) =>
                 Array.isArray(primitive.morphTargetInfluences) &&
                 morphTargetIndex < primitive.morphTargetInfluences.length,
             )
           ) {
             console.warn(
-              `VRMExpressionLoaderPlugin: ${schemaExpression.name} attempts to index morph #${morphTargetIndex} but not found.`,
+              `VRMExpressionLoaderPlugin: ${name} attempts to index morph #${morphTargetIndex} but not found.`,
             );
             return;
           }
