@@ -232,7 +232,7 @@ export class MToonMaterialLoaderPlugin implements GLTFLoaderPlugin {
     assignHelper.assignColor('shadeColorFactor', extension.shadeColorFactor);
     assignHelper.assignTexture('shadeMultiplyTexture', extension.shadeMultiplyTexture, true);
     assignHelper.assignPrimitive('shadingShiftFactor', extension.shadingShiftFactor);
-    assignHelper.assignTexture('shadingShiftTexture', extension.shadingShiftTexture, true);
+    assignHelper.assignTexture('shadingShiftTexture', extension.shadingShiftTexture, false);
     assignHelper.assignPrimitive('shadingShiftTextureScale', extension.shadingShiftTexture?.scale);
     assignHelper.assignPrimitive('shadingToonyFactor', extension.shadingToonyFactor);
     assignHelper.assignPrimitive('giEqualizationFactor', extension.giEqualizationFactor);
