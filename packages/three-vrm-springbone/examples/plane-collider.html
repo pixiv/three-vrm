@@ -119,10 +119,10 @@
 
 			const springBone = new VRMSpringBoneJoint( cubeB, cubeC, { hitRadius: 0.1 } );
 			springBone.colliderGroups = [ { colliders } ];
-			springBoneManager.addSpringBone( springBone );
+			springBoneManager.addJoint( springBone );
 
 			// helpers
-			springBoneManager.springBones.forEach( ( bone ) => {
+			springBoneManager.joints.forEach( ( bone ) => {
 
 				const helper = new VRMSpringBoneJointHelper( bone );
 				scene.add( helper );

@@ -88,7 +88,7 @@
 			const springBoneManager = new VRMSpringBoneManager();
 
 			const springBone = new VRMSpringBoneJoint( cubeB, cubeC, { hitRadius: 0.01 } );
-			springBoneManager.addSpringBone( springBone );
+			springBoneManager.addJoint( springBone );
 
 			// helper
 			const springBoneHelper = new VRMSpringBoneJointHelper( springBone );

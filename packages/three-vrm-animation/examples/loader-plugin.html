@@ -85,7 +85,7 @@
 
 				// calling these functions greatly improves the performance
 				VRMUtils.removeUnnecessaryVertices( vrm.scene );
-				VRMUtils.removeUnnecessaryJoints( vrm.scene );
+				VRMUtils.combineSkeletons( vrm.scene );
 
 				// Disable frustum culling
 				vrm.scene.traverse( ( obj ) => {

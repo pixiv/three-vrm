@@ -89,12 +89,12 @@
 			for ( let i = 1; i < 4; i ++ ) {
 
 				const springBone = new VRMSpringBoneJoint( cubes[ i ], cubes[ i + 1 ], { hitRadius: 0.01 } );
-				springBoneManager.addSpringBone( springBone );
+				springBoneManager.addJoint( springBone );
 
 			}
 
 			// helpers
-			springBoneManager.springBones.forEach( ( bone ) => {
+			springBoneManager.joints.forEach( ( bone ) => {
 
 				const helper = new VRMSpringBoneJointHelper( bone );
 				scene.add( helper );
