@@ -169,6 +169,17 @@ describe('VRMLookAt', () => {
     });
   });
 
+  describe('clone', () => {
+    it('keeps the rest rotation of the head even if the head is rotated', () => {
+      humanoid.getNormalizedBoneNode('head')!.quaternion.multiply(QUAT_Y_CCW90);
+      humanoid.update();
+      scene.updateMatrixWorld();
+
+      const actual = lookAt.clone().getFaceFrontQuaternion(new THREE.Quaternion());
+      expect(actual).toBeCloseToQuaternion(QUAT_Y_CW90);
+    });
+  });
+
   describe('lookAt', () => {
     it('updates its lookAt angles', () => {
       const target = lookAt.getLookAtWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0.0, 0.0, 5.0));
