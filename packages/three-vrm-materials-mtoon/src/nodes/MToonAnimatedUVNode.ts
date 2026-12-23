@@ -7,7 +7,7 @@ import {
   refUVAnimationScrollYOffset,
 } from './materialReferences.js';
 
-export class MToonAnimatedUVNode extends THREE.TempNode {
+export class MToonAnimatedUVNode extends THREE.Node<'vec2'> {
   public readonly hasMaskTexture: boolean;
 
   public constructor(hasMaskTexture: boolean) {
@@ -42,6 +42,6 @@ export class MToonAnimatedUVNode extends THREE.TempNode {
     const scroll = vec2(refUVAnimationScrollXOffset, refUVAnimationScrollYOffset).mul(uvAnimationMask);
     animatedUv = animatedUv.add(scroll);
 
-    return animatedUv;
+    return animatedUv.toVar();
   }
 }
