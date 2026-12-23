@@ -23,7 +23,7 @@ You will need:
 - Three.js build
 - GLTFLoader
 - A build of @pixiv/three-vrm
-  - `.module` ones are ESM, otherwise it's UMD and injects its modules into global `THREE`
+  - `.module` ones are ESM, otherwise it's CommonJS
   - `.min` ones are minified (for production), otherwise it's not minified and it comes with source maps
 
 You can import all the dependencies via CDN like [jsDelivr](https://www.jsdelivr.com/).
