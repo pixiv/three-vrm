@@ -37,12 +37,12 @@ export class VRMLookAtBoneApplier implements VRMLookAtApplier {
   public rangeMapHorizontalOuter: VRMLookAtRangeMap;
 
   /**
-   * A {@link VRMLookAtRangeMap} for vertical downward movement. Both eyes move upwards.
+   * A {@link VRMLookAtRangeMap} for vertical downward movement. Both eyes move downwards.
    */
   public rangeMapVerticalDown: VRMLookAtRangeMap;
 
   /**
-   * A {@link VRMLookAtRangeMap} for vertical upward movement. Both eyes move downwards.
+   * A {@link VRMLookAtRangeMap} for vertical upward movement. Both eyes move upwards.
    */
   public rangeMapVerticalUp: VRMLookAtRangeMap;
 
@@ -132,9 +132,9 @@ export class VRMLookAtBoneApplier implements VRMLookAtApplier {
     // left
     if (leftEye) {
       if (pitch < 0.0) {
-        _eulerA.x = -THREE.MathUtils.DEG2RAD * this.rangeMapVerticalDown.map(-pitch);
+        _eulerA.x = -THREE.MathUtils.DEG2RAD * this.rangeMapVerticalUp.map(-pitch);
       } else {
-        _eulerA.x = THREE.MathUtils.DEG2RAD * this.rangeMapVerticalUp.map(pitch);
+        _eulerA.x = THREE.MathUtils.DEG2RAD * this.rangeMapVerticalDown.map(pitch);
       }
 
       if (yaw < 0.0) {
@@ -165,9 +165,9 @@ export class VRMLookAtBoneApplier implements VRMLookAtApplier {
     // right
     if (rightEye) {
       if (pitch < 0.0) {
-        _eulerA.x = -THREE.MathUtils.DEG2RAD * this.rangeMapVerticalDown.map(-pitch);
+        _eulerA.x = -THREE.MathUtils.DEG2RAD * this.rangeMapVerticalUp.map(-pitch);
       } else {
-        _eulerA.x = THREE.MathUtils.DEG2RAD * this.rangeMapVerticalUp.map(pitch);
+        _eulerA.x = THREE.MathUtils.DEG2RAD * this.rangeMapVerticalDown.map(pitch);
       }
 
       if (yaw < 0.0) {

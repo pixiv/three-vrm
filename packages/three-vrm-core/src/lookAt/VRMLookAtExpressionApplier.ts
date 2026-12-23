@@ -30,12 +30,12 @@ export class VRMLookAtExpressionApplier implements VRMLookAtApplier {
   public rangeMapHorizontalOuter: VRMLookAtRangeMap;
 
   /**
-   * A {@link VRMLookAtRangeMap} for vertical downward movement. Both eyes move upwards.
+   * A {@link VRMLookAtRangeMap} for vertical downward movement. Both eyes move downwards.
    */
   public rangeMapVerticalDown: VRMLookAtRangeMap;
 
   /**
-   * A {@link VRMLookAtRangeMap} for vertical upward movement. Both eyes move downwards.
+   * A {@link VRMLookAtRangeMap} for vertical upward movement. Both eyes move upwards.
    */
   public rangeMapVerticalUp: VRMLookAtRangeMap;
 

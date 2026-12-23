@@ -171,6 +171,34 @@ describe('VRMLookAtBoneApplier', () => {
         expect(rawRightEye.quaternion).toBeCloseToQuaternion(expectedRight);
       });
     });
+
+    describe('when rangeMapVerticalDown and rangeMapVerticalUp are different', () => {
+      beforeEach(() => {
+        applier = new VRMLookAtBoneApplier(
+          humanoid,
+          new VRMLookAtRangeMap(30.0, 5.0),
+          new VRMLookAtRangeMap(30.0, 5.0),
+          new VRMLookAtRangeMap(30.0, 10.0),
+          new VRMLookAtRangeMap(30.0, 20.0),
+        );
+      });
+
+      it.each(['leftEye', 'rightEye'] as const)('uses rangeMapVerticalDown when the %s looks down', (eye) => {
+        applier.applyYawPitch(0.0, 15.0);
+
+        // saturate( angle / rangeMap.inputMaxValue ) * rangeMap.outputScale = saturate( 15 / 30 ) * 10 = 5
+        const expected = new THREE.Quaternion().setFromEuler(new THREE.Euler(DEG2RAD * 5.0, 0.0, 0.0, 'YXZ'));
+        expect(humanoid.getNormalizedBoneNode(eye)!.quaternion).toBeCloseToQuaternion(expected, 5);
+      });
+
+      it.each(['leftEye', 'rightEye'] as const)('uses rangeMapVerticalUp when the %s looks up', (eye) => {
+        applier.applyYawPitch(0.0, -15.0);
+
+        // saturate( angle / rangeMap.inputMaxValue ) * rangeMap.outputScale = saturate( 15 / 30 ) * 20 = 10
+        const expected = new THREE.Quaternion().setFromEuler(new THREE.Euler(-DEG2RAD * 10.0, 0.0, 0.0, 'YXZ'));
+        expect(humanoid.getNormalizedBoneNode(eye)!.quaternion).toBeCloseToQuaternion(expected, 5);
+      });
+    });
   });
 
   it.todo('Test when the faceFront is (0, 0, -1)');
