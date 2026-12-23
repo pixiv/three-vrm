@@ -235,9 +235,9 @@ export class VRMLookAt {
 
     return target
       .copy(VEC3_POSITIVE_Z)
-      .applyQuaternion(_quatB)
+      .applyEuler(this.getEuler(_eulerA))
       .applyQuaternion(_quatC)
-      .applyEuler(this.getEuler(_eulerA));
+      .applyQuaternion(_quatB);
   }
 
   /**
