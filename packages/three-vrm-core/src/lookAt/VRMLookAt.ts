@@ -163,6 +163,7 @@ export class VRMLookAt {
     this.autoUpdate = source.autoUpdate;
     this.target = source.target;
     this.faceFront.copy(source.faceFront);
+    this._restHeadWorldQuaternion.copy(source._restHeadWorldQuaternion);
 
     return this;
   }
