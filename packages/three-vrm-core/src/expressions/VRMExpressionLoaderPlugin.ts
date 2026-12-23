@@ -186,17 +186,18 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
 
         if (schemaExpression.materialColorBinds || schemaExpression.textureTransformBinds) {
           // list up every material in `gltf.scene`
-          const gltfMaterials: THREE.Material[] = [];
+          const gltfMaterialSet = new Set<THREE.Material>();
           gltf.scene.traverse((object) => {
             const material = (object as any).material as THREE.Material | THREE.Material[] | undefined;
             if (material) {
               if (Array.isArray(material)) {
-                gltfMaterials.push(...material);
+                material.forEach((mtl) => gltfMaterialSet.add(mtl));
               } else {
-                gltfMaterials.push(material);
+                gltfMaterialSet.add(material);
               }
             }
           });
+          const gltfMaterials = Array.from(gltfMaterialSet);
 
           schemaExpression.materialColorBinds?.forEach(async (bind) => {
             const materials = gltfMaterials.filter((material) => {
