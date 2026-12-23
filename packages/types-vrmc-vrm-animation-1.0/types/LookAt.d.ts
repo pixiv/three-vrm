@@ -7,6 +7,11 @@ export interface LookAt {
    */
   node: number;
 
+  /**
+   * The position offset of the origin of the LookAt from the humanoid head bone
+   */
+  offsetFromHeadBone?: number[];
+
   extensions?: { [name: string]: any };
   extras?: any;
 }
