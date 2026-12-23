@@ -329,6 +329,12 @@ export class MToonMaterialLoaderPlugin implements GLTFLoaderPlugin {
     outlineMaterial.side = THREE.BackSide;
     mesh.material.push(outlineMaterial);
 
+    // expressions look up their target materials through the associations
+    const association = this.parser.associations.get(surfaceMaterial);
+    if (association) {
+      this.parser.associations.set(outlineMaterial, association);
+    }
+
     // make two geometry groups out of a same buffer
     const geometry = mesh.geometry; // mesh.geometry is guaranteed to be a BufferGeometry in GLTFLoader
     const primitiveVertices = geometry.index ? geometry.index.count : geometry.attributes.position.count / 3;
