@@ -439,6 +439,10 @@ void main() {
 
   #ifdef OUTLINE
     normal *= -1.0;
+
+    #ifdef USE_NORMALMAP_TANGENTSPACE
+      tbn[2] *= -1.0;
+    #endif
   #endif
 
   // #include <normal_fragment_maps>
