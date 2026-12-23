@@ -774,7 +774,7 @@ void main() {
   #endif
   vec3 rimMix = mix( vec3( 1.0 ), reflectedLight.directSpecular, rimLightingMixFactor );
 
-  vec3 rim = parametricRimColorFactor * pow( saturate( 1.0 - dot( viewDir, normal ) + parametricRimLiftFactor ), parametricRimFresnelPowerFactor );
+  vec3 rim = parametricRimColorFactor * pow( saturate( 1.0 - dot( viewDir, normal ) + parametricRimLiftFactor ), max( parametricRimFresnelPowerFactor, EPSILON ) );
 
   #ifdef USE_MATCAPTEXTURE
     {

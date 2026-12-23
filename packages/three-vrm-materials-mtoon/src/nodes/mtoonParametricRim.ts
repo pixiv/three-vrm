@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { float, Fn, positionViewDirection } from 'three/tsl';
+import { EPSILON, float, Fn, positionViewDirection } from 'three/tsl';
 import { normalViewCompat } from './normalViewCompat.js';
 
 export const mtoonParametricRim = Fn(
@@ -14,7 +14,7 @@ export const mtoonParametricRim = Fn(
   }) => {
     const dotNV = normalViewCompat.dot(positionViewDirection);
 
-    const rim = float(1.0).sub(dotNV).add(parametricRimLift).clamp().pow(parametricRimFresnelPower);
+    const rim = float(1.0).sub(dotNV).add(parametricRimLift).clamp().pow(parametricRimFresnelPower.max(EPSILON));
 
     return rim.mul(parametricRimColor);
   },
