@@ -121,6 +121,7 @@ export function combineMorphs(vrm: VRMCore): void {
     mesh.geometry.morphAttributes = {};
 
     const geometry = mesh.geometry.clone();
+    mesh.geometry.morphAttributes = originalMorphAttributes; // the geometry might be shared with other meshes
     mesh.geometry = geometry;
     const morphTargetsRelative = geometry.morphTargetsRelative;
 
