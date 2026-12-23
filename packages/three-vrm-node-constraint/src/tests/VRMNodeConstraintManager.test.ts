@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
+import { VRMAimConstraint } from '../VRMAimConstraint.js';
 import { VRMNodeConstraintManager } from '../VRMNodeConstraintManager.js';
+import { VRMRollConstraint } from '../VRMRollConstraint.js';
+import { VRMRotationConstraint } from '../VRMRotationConstraint.js';
 import { VRMMockedConstraint } from './VRMMockedConstraint.js';
 
 describe('VRMNodeConstraintManager', () => {
@@ -242,6 +245,42 @@ describe('VRMNodeConstraintManager', () => {
 
         expect(constraintsUpdated).toEqual(['B', 'A']);
       });
+    });
+
+    describe('when the source is a descendant of the destination', () => {
+      let parent: THREE.Object3D;
+      let child: THREE.Object3D;
+
+      beforeEach(() => {
+        parent = new THREE.Object3D();
+        child = new THREE.Object3D();
+        parent.add(child);
+      });
+
+      it.each([VRMRollConstraint, VRMRotationConstraint])('updates %O', (constraintClass) => {
+        manager.addConstraint(new constraintClass(parent, child));
+        manager.setInitState();
+
+        child.rotation.x = 0.5;
+        manager.update();
+
+        expect(parent.rotation.x).toBeCloseTo(0.5);
+      });
+
+      it('throws an error if the constraint depends on the world transform of the source', () => {
+        manager.addConstraint(new VRMAimConstraint(parent, child));
+
+        expect(() => manager.update()).toThrow('Circular dependency');
+      });
+    });
+
+    it('throws an error if there is a circular dependency', () => {
+      const objA = new THREE.Object3D();
+      const objB = new THREE.Object3D();
+      manager.addConstraint(new VRMRotationConstraint(objA, objB));
+      manager.addConstraint(new VRMRotationConstraint(objB, objA));
+
+      expect(() => manager.update()).toThrow('Circular dependency');
     });
   });
 });
