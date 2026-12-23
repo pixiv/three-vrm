@@ -28,6 +28,15 @@ export class VRMExpressionTextureTransformBind implements VRMExpressionBind {
       'outlineWidthMultiplyTexture',
       'uvAnimationMaskTexture',
     ],
+    isMToonNodeMaterial: [
+      'map',
+      'normalMap',
+      'emissiveMap',
+      'shadeMultiplyTexture',
+      'rimMultiplyTexture',
+      'outlineWidthMultiplyTexture',
+      'uvAnimationMaskTexture',
+    ],
   };
 
   /**
