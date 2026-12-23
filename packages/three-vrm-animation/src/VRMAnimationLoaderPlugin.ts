@@ -188,8 +188,9 @@ export class VRMAnimationLoaderPlugin implements GLTFLoaderPlugin {
     nodeMap: VRMAnimationLoaderPluginNodeMap,
     worldMatrixMap: VRMAnimationLoaderPluginWorldMatrixMap,
   ): VRMAnimation {
-    const tracks = animationClip.tracks;
-    const defChannels = defAnimation.channels;
+    // GLTFLoader creates exactly one track per channel, except for morph weights and channels without a node
+    const tracks = animationClip.tracks.filter((track) => !track.name.endsWith('.morphTargetInfluences'));
+    const defChannels = defAnimation.channels.filter(({ target }) => target.node != null && target.path !== 'weights');
 
     const result = new VRMAnimation();
 
