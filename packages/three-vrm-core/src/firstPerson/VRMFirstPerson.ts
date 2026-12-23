@@ -172,6 +172,9 @@ export class VRMFirstPerson {
     const dst = new THREE.SkinnedMesh(src.geometry.clone(), src.material);
     dst.name = `${src.name}(erase)`;
     dst.frustumCulled = src.frustumCulled;
+    dst.renderOrder = src.renderOrder;
+    dst.castShadow = src.castShadow;
+    dst.receiveShadow = src.receiveShadow;
     dst.morphTargetInfluences = src.morphTargetInfluences;
     dst.layers.set(this._firstPersonOnlyLayer);
 
