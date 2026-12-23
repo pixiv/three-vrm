@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import type { VRMSpringBoneJoint } from './VRMSpringBoneJoint.js';
 import type { VRMSpringBoneLimitHelper } from './helpers/VRMSpringBoneLimitHelper.js';
 
-const VEC3_POSITIVE_X = /*@__PURE__*/ new THREE.Vector3(1, 0, 0);
 const VEC3_POSITIVE_Y = /*@__PURE__*/ new THREE.Vector3(0, 1, 0);
 const VEC3_NEGATIVE_Y = /*@__PURE__*/ new THREE.Vector3(0, -1, 0);
 
@@ -58,7 +57,7 @@ export abstract class VRMSpringBoneLimit {
   public internalPrecalcRotation(worldSpaceInitialRotation: THREE.Quaternion, boneAxis: THREE.Vector3): void {
     // When the bone axis is (0, -1, 0), rotate 180 degrees around the X axis, as the spec defines
     if (boneAxis.equals(VEC3_NEGATIVE_Y)) {
-      _quatBoneAxis.setFromAxisAngle(VEC3_POSITIVE_X, Math.PI);
+      _quatBoneAxis.set(1, 0, 0, 0);
     } else {
       _quatBoneAxis.setFromUnitVectors(VEC3_POSITIVE_Y, boneAxis);
     }

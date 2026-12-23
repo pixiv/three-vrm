@@ -75,6 +75,16 @@ describe('VRMSpringBoneLimitHinge', () => {
       expect(tailDir).toBeCloseToVector3(new THREE.Vector3(0.0, Math.SQRT1_2, Math.SQRT1_2));
     });
 
+    it('resolves the -Y singularity toward +Z-side boundary when the bone axis is -Y', () => {
+      const limit = prepareLimit(new VRMSpringBoneLimitHinge({ angle: Math.PI / 4.0 }), NEGATIVE_Y);
+      const tailDir = POSITIVE_Y.clone();
+
+      expect(limit.calculateLimit(tailDir)).toBe(true);
+
+      // the local space is rotated 180 degrees around the X axis
+      expect(tailDir).toBeCloseToVector3(new THREE.Vector3(0.0, -Math.SQRT1_2, -Math.SQRT1_2));
+    });
+
     it('respects the configured limit rotation', () => {
       const limit = prepareLimit(new VRMSpringBoneLimitHinge({ angle: Math.PI / 4.0, rotation: QUAT_PX90 }));
       const tailDir = POSITIVE_Y.clone();
