@@ -130,7 +130,7 @@
 			} );
 
 			const aimConstraint = new VRMAimConstraint( twistParent, lowerArm );
-			aimConstraint.aimAxis = '+Y';
+			aimConstraint.aimAxis = 'PositiveY';
 			constraintManager.addConstraint( aimConstraint );
 
 			const rollConstraint = new VRMRollConstraint( twist2, upperArm );
