@@ -43,9 +43,8 @@ export class ColliderShapeCapsuleBufferGeometry extends THREE.BufferGeometry imp
       shouldUpdateGeometry = true;
     }
 
-    const tail = _v3A.copy(this._shape.tail).divideScalar(this.worldScale);
-    if (this._currentTail.distanceToSquared(tail) > 1e-10) {
-      this._currentTail.copy(tail);
+    if (this._currentTail.distanceToSquared(this._shape.tail) > 1e-10) {
+      this._currentTail.copy(this._shape.tail);
       shouldUpdateGeometry = true;
     }
 
