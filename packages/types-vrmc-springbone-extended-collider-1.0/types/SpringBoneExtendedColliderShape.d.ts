@@ -5,11 +5,11 @@ import type { SpringBoneExtendedColliderShapeSphere } from './SpringBoneExtended
 /**
  * The shape of the collider. One of sphere, capsule, or plane is defined.
  */
-export interface SpringBoneExtendedColliderShape {
-  sphere?: SpringBoneExtendedColliderShapeSphere;
-  capsule?: SpringBoneExtendedColliderShapeCapsule;
-  plane?: SpringBoneExtendedColliderShapePlane;
-
+export type SpringBoneExtendedColliderShape = {
   extensions?: { [name: string]: any };
   extras?: any;
-}
+} & (
+  | { sphere: SpringBoneExtendedColliderShapeSphere; capsule?: never; plane?: never }
+  | { sphere?: never; capsule: SpringBoneExtendedColliderShapeCapsule; plane?: never }
+  | { sphere?: never; capsule?: never; plane: SpringBoneExtendedColliderShapePlane }
+);
