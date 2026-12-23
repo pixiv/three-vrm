@@ -122,9 +122,8 @@ export class VRMMaterialsV0CompatPlugin implements GLTFLoaderPlugin {
           }
         : undefined;
 
-    const emissiveFactor = (materialProperties.vectorProperties?.['_EmissionColor'] ?? [0.0, 0.0, 0.0, 1.0]).map(
-      gammaEOTF,
-    );
+    // unlike the other colors, _EmissionColor is an HDR color which is stored in linear
+    const emissiveFactor = materialProperties.vectorProperties?.['_EmissionColor'] ?? [0.0, 0.0, 0.0, 1.0];
     const emissiveTextureIndex = materialProperties.textureProperties?.['_EmissionMap'];
     const emissiveTexture =
       emissiveTextureIndex != null
