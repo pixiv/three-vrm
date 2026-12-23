@@ -1,5 +1,7 @@
 import type * as THREE from 'three';
 import type { VRMNodeConstraint } from './VRMNodeConstraint.js';
+import { VRMRollConstraint } from './VRMRollConstraint.js';
+import { VRMRotationConstraint } from './VRMRotationConstraint.js';
 import { traverseAncestorsFromRoot } from './utils/traverseAncestorsFromRoot.js';
 
 export class VRMNodeConstraintManager {
@@ -72,9 +74,16 @@ export class VRMNodeConstraintManager {
     }
     constraintsTried.add(constraint);
 
+    // these constraints are evaluated in local coordinates, ancestors of the source don't affect them
+    const isLocal = constraint instanceof VRMRollConstraint || constraint instanceof VRMRotationConstraint;
+
     const depObjects = constraint.dependencies;
     for (const depObject of depObjects) {
       traverseAncestorsFromRoot(depObject, (depObjectAncestor) => {
+        if (isLocal && depObjectAncestor !== depObject) {
+          return;
+        }
+
         const objectSet = this._objectConstraintsMap.get(depObjectAncestor);
         if (objectSet) {
           for (const depConstraint of objectSet) {
