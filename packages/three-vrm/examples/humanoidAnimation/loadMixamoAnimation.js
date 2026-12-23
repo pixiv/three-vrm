@@ -16,6 +16,21 @@ export function loadMixamoAnimation( url, vrm ) {
 
 		const clip = THREE.AnimationClip.findByName( asset.animations, 'mixamo.com' ); // extract the AnimationClip
 
+		// The prefix of the bones might have a number depending on the file, e.g. `mixamorig1:Hips`
+		const removeNumber = ( name ) => name.replace( /^mixamorig\d+/, 'mixamorig' );
+
+		asset.traverse( ( node ) => {
+
+			node.name = removeNumber( node.name );
+
+		} );
+
+		clip.tracks.forEach( ( track ) => {
+
+			track.name = removeNumber( track.name );
+
+		} );
+
 		const tracks = []; // KeyframeTracks compatible with VRM will be added here
 
 		const restRotationInverse = new THREE.Quaternion();
