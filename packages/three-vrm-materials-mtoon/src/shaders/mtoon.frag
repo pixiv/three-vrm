@@ -355,7 +355,7 @@ void main() {
 
   // #include <color_fragment>
   #if ( defined( USE_COLOR ) && !defined( IGNORE_VERTEX_COLOR ) )
-    diffuseColor.rgb *= vColor;
+    diffuseColor.rgb *= vColor.rgb;
   #endif
 
   // #include <alphamap_fragment>
@@ -508,7 +508,7 @@ void main() {
   #endif
 
   #if ( defined( USE_COLOR ) && !defined( IGNORE_VERTEX_COLOR ) )
-    material.shadeColor.rgb *= vColor;
+    material.shadeColor.rgb *= vColor.rgb;
   #endif
 
   material.shadingShift = shadingShiftFactor;
