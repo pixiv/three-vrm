@@ -2,6 +2,7 @@ import type * as V0VRM from '@pixiv/types-vrm-0.0';
 import type * as V1VRMSchema from '@pixiv/types-vrmc-vrm-1.0';
 import * as THREE from 'three';
 import { GLTF, GLTFLoaderPlugin, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { gammaEOTF } from '../utils/gammaEOTF.js';
 import { gltfExtractPrimitivesFromNode } from '../utils/gltfExtractPrimitivesFromNode.js';
 import { VRMExpression } from './VRMExpression.js';
 import type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions.js';
@@ -411,11 +412,17 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
               // MaterialColorBind
               const materialColorType = v0ExpressionMaterialColorMap[materialPropertyName];
               if (materialColorType) {
+                // v0 colors are stored in gamma space, except for `_EmissionColor` which is an HDR color
+                const targetColor =
+                  materialPropertyName === '_EmissionColor'
+                    ? materialValue.targetValue!
+                    : materialValue.targetValue!.map(gammaEOTF);
+
                 expression.addBind(
                   new VRMExpressionMaterialColorBind({
                     material,
                     type: materialColorType,
-                    targetValue: new THREE.Color().fromArray(materialValue.targetValue!),
+                    targetValue: new THREE.Color().fromArray(targetColor),
                     targetAlpha: materialValue.targetValue![3],
                   }),
                 );
