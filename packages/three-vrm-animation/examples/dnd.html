@@ -155,9 +155,9 @@
 					currentMixer.timeScale = params.timeScale;
 
 					currentVrm.humanoid.resetNormalizedPose();
-					// currentVrm.expressions.resetAll(); // will implement later
+					currentVrm.expressionManager?.resetValues();
 					currentVrm.lookAt.reset();
-					currentVrm.lookAt.autoUpdate = currentVrmAnimation.lookAtTrack != null;
+					currentVrm.lookAt.autoUpdate = currentVrmAnimation.lookAtTrack == null;
 
 				}
 
