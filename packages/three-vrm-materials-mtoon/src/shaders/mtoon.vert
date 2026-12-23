@@ -108,7 +108,13 @@ void main() {
 
     gl_Position = projectionMatrix * modelViewMatrix * vec4( outlineOffset + transformed, 1.0 );
 
-    gl_Position.z += 1E-6 * gl_Position.w; // anti-artifact magic
+    // anti-artifact magic
+    // COMPAT: pre-r180 uses USE_REVERSEDEPTHBUF
+    #if defined( USE_REVERSED_DEPTH_BUFFER ) || defined( USE_REVERSEDEPTHBUF )
+      gl_Position.z -= 1E-6 * gl_Position.w;
+    #else
+      gl_Position.z += 1E-6 * gl_Position.w;
+    #endif
   #endif
 
   #include <worldpos_vertex>
