@@ -539,7 +539,6 @@ export class MToonMaterial extends THREE.ShaderMaterial {
     this.uniforms.uvAnimationScrollXOffset.value += delta * this.uvAnimationScrollXSpeedFactor;
     this.uniforms.uvAnimationScrollYOffset.value += delta * this.uvAnimationScrollYSpeedFactor;
     this.uniforms.uvAnimationRotationPhase.value += delta * this.uvAnimationRotationSpeedFactor;
-    this.uniforms.alphaTest.value = this.alphaTest;
 
     this.uniformsNeedUpdate = true;
   }
@@ -549,10 +548,11 @@ export class MToonMaterial extends THREE.ShaderMaterial {
    * Intended to be called via {@link constructor} and {@link update}.
    */
   private _uploadUniformsWorkaround(): void {
-    // workaround: since opacity is defined as a property in THREE.Material
+    // workaround: since opacity and alphaTest are defined as properties in THREE.Material
     // and cannot be overridden as an accessor,
-    // We are going to update opacity here
+    // We are going to update them here
     this.uniforms.opacity.value = this.opacity;
+    this.uniforms.alphaTest.value = this.alphaTest;
 
     // workaround: texture transforms are not updated automatically
     this._updateTextureMatrix(this.uniforms.map, this.uniforms.mapUvTransform);
