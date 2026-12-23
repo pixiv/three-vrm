@@ -271,7 +271,7 @@ export class VRMSpringBoneLoaderPlugin implements GLTFLoaderPlugin {
           // prepare setting
           const setting: Partial<VRMSpringBoneJointSettings> = {
             hitRadius: prevSchemaJoint.hitRadius,
-            dragForce: prevSchemaJoint.dragForce,
+            dragForce: prevSchemaJoint.dragForce ?? 0.5, // the default value defined in the schema
             gravityPower: prevSchemaJoint.gravityPower,
             stiffness: prevSchemaJoint.stiffness,
             gravityDir:
