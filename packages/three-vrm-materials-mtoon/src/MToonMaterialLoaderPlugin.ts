@@ -331,7 +331,8 @@ export class MToonMaterialLoaderPlugin implements GLTFLoaderPlugin {
 
     // make two geometry groups out of a same buffer
     const geometry = mesh.geometry; // mesh.geometry is guaranteed to be a BufferGeometry in GLTFLoader
-    const primitiveVertices = geometry.index ? geometry.index.count : geometry.attributes.position.count / 3;
+    const primitiveVertices = geometry.index ? geometry.index.count : geometry.attributes.position.count;
+    geometry.clearGroups(); // GLTFLoader might share the geometry between several primitives
     geometry.addGroup(0, primitiveVertices, 0);
     geometry.addGroup(0, primitiveVertices, 1);
   }
