@@ -17,6 +17,7 @@ vrm.scene.scale.setScalar( scale );
 // scale joints
 for ( const joint of vrm.springBoneManager.joints ) {
   joint.settings.stiffness *= scale;
+  joint.settings.gravityPower *= scale;
   joint.settings.hitRadius *= scale;
 }
 
@@ -25,7 +26,6 @@ for ( const collider of vrm.springBoneManager.colliders ) {
   const shape = collider.shape;
   if ( shape instanceof VRMSpringBoneColliderShapeCapsule ) {
     shape.radius *= scale;
-    shape.tail.multiplyScalar( scale );
   } else if ( shape instanceof VRMSpringBoneColliderShapeSphere ) {
     shape.radius *= scale;
   }
