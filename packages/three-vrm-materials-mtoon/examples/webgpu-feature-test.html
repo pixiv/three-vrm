@@ -334,7 +334,7 @@
 				mesh.castShadow = true;
 
 				// if outline is enabled we need to duplicate the material and assign it to the mesh
-				if ( params.outlineWidthMode !== 'none' ) {
+				if ( material.outlineWidthMode !== 'none' ) {
 
 					// duplicate the material for outline use
 					const materialOutline = mesh.material.clone();
