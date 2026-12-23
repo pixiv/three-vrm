@@ -52,8 +52,8 @@ export class ColliderShapePlaneBufferGeometry extends THREE.BufferGeometry imple
     this._attrPos.setXYZ(4, 0, 0, 0);
     this._attrPos.setXYZ(5, 0, 0, 0.25);
 
-    this.translate(this._currentOffset.x, this._currentOffset.y, this._currentOffset.z);
     this.lookAt(this._currentNormal);
+    this.translate(this._currentOffset.x, this._currentOffset.y, this._currentOffset.z);
 
     this._attrPos.needsUpdate = true;
   }
