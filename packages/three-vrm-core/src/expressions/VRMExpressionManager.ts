@@ -255,9 +255,20 @@ export class VRMExpressionManager {
     let mouth = 1.0;
 
     this._expressions.forEach((expression) => {
-      blink -= expression.overrideBlinkAmount;
-      lookAt -= expression.overrideLookAtAmount;
-      mouth -= expression.overrideMouthAmount;
+      const name = expression.expressionName;
+
+      // overrides to the same kind of expressions are invalid by spec
+      if (this.blinkExpressionNames.indexOf(name) === -1) {
+        blink -= expression.overrideBlinkAmount;
+      }
+
+      if (this.lookAtExpressionNames.indexOf(name) === -1) {
+        lookAt -= expression.overrideLookAtAmount;
+      }
+
+      if (this.mouthExpressionNames.indexOf(name) === -1) {
+        mouth -= expression.overrideMouthAmount;
+      }
     });
 
     blink = Math.max(0.0, blink);
