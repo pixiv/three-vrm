@@ -5,11 +5,11 @@ import type { RotationConstraint } from './RotationConstraint';
 /**
  * An object contains one of constraints.
  */
-export interface Constraint {
-  roll?: RollConstraint;
-  aim?: AimConstraint;
-  rotation?: RotationConstraint;
-
+export type Constraint = {
   extensions?: { [name: string]: any };
   extras?: any;
-}
+} & (
+  | { roll: RollConstraint; aim?: never; rotation?: never }
+  | { roll?: never; aim: AimConstraint; rotation?: never }
+  | { roll?: never; aim?: never; rotation: RotationConstraint }
+);

@@ -5,22 +5,32 @@ import type { SpringBoneLimitLimitSpherical } from './SpringBoneLimitLimitSpheri
 /**
  * Describes a limit apply to the spring. Either cone, hinge, or spherical must be present.
  */
-export interface SpringBoneLimitLimit {
-  /**
-   * A limit that restricts the orientation of the spring in a cone shape.
-   */
-  cone?: SpringBoneLimitLimitCone;
-
-  /**
-   * A limit that restricts the orientation of the spring in a hinge shape.
-   */
-  hinge?: SpringBoneLimitLimitHinge;
-
-  /**
-   * A limit that restricts the orientation of the spring in a spherical coordinate shape.
-   */
-  spherical?: SpringBoneLimitLimitSpherical;
-
+export type SpringBoneLimitLimit = {
   extensions?: { [name: string]: any };
   extras?: any;
-}
+} & (
+  | {
+      /**
+       * A limit that restricts the orientation of the spring in a cone shape.
+       */
+      cone: SpringBoneLimitLimitCone;
+      hinge?: never;
+      spherical?: never;
+    }
+  | {
+      cone?: never;
+      /**
+       * A limit that restricts the orientation of the spring in a hinge shape.
+       */
+      hinge: SpringBoneLimitLimitHinge;
+      spherical?: never;
+    }
+  | {
+      cone?: never;
+      hinge?: never;
+      /**
+       * A limit that restricts the orientation of the spring in a spherical coordinate shape.
+       */
+      spherical: SpringBoneLimitLimitSpherical;
+    }
+);
