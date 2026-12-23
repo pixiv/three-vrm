@@ -111,7 +111,8 @@ export class VRMExpression extends THREE.Object3D {
   constructor(expressionName: string) {
     super();
 
-    this.name = `VRMExpression_${expressionName}`;
+    // `[`, `]`, `:`, and `/` cannot be used in the node name of a track of Three.js
+    this.name = `VRMExpression_${expressionName}`.replace(/[[\]:/]/g, encodeURIComponent);
     this.expressionName = expressionName;
 
     // traverse 時の救済手段として Object3D ではないことを明示しておく

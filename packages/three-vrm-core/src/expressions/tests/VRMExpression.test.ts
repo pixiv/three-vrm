@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { VRMExpression } from '../VRMExpression.js';
 import { VRMExpressionBind } from '../VRMExpressionBind.js';
 
@@ -19,6 +20,17 @@ describe('VRMExpression', () => {
 
   beforeEach(() => {
     expression = new VRMExpression('aa');
+  });
+
+  describe('name', () => {
+    it('can be used in a track name even if the expression name has reserved characters', () => {
+      const { name } = new VRMExpression('[a]:b/c');
+      expect(THREE.PropertyBinding.parseTrackName(`${name}.weight`).nodeName).toBe(name);
+    });
+
+    it('is unique for each expression name', () => {
+      expect(new VRMExpression('a/b').name).not.toBe(new VRMExpression('a_b').name);
+    });
   });
 
   describe('outputWeight', () => {
