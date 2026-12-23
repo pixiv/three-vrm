@@ -395,6 +395,10 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
   }
 
   public copy(source: MToonNodeMaterial): this {
+    if (source === this) {
+      return this;
+    }
+
     // `NodeMaterial.copy()` copies the contents of existing textures since r185
     this.map = null;
     this.emissiveMap = null;
