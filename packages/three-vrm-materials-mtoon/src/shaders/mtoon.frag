@@ -229,6 +229,10 @@ vec3 getDiffuse(
 
 // COMPAT: pre-r151
 // USE_NORMALMAP_TANGENTSPACE used to be TANGENTSPACE_NORMALMAP in pre-r151
+#if defined( USE_TANGENT ) && defined( TANGENTSPACE_NORMALMAP )
+  #define USE_NORMALMAP_TANGENTSPACE
+#endif
+
 #if ! defined ( USE_TANGENT ) && ( defined ( USE_NORMALMAP_TANGENTSPACE ) || defined ( TANGENTSPACE_NORMALMAP ) )
 
   // Per-Pixel Tangent Space Normal Mapping
