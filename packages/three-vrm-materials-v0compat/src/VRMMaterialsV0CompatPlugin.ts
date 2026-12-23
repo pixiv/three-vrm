@@ -231,7 +231,9 @@ export class VRMMaterialsV0CompatPlugin implements GLTFLoaderPlugin {
       uvAnimationScrollYSpeedFactor = -uvAnimationScrollYSpeedFactor;
     }
 
-    const uvAnimationRotationSpeedFactor = materialProperties.floatProperties?.['_UvAnimRotation'] ?? 0.0;
+    // v0 uses revolutions per second, v1 uses radians per second
+    const uvAnimationRotationSpeedFactor =
+      2.0 * Math.PI * (materialProperties.floatProperties?.['_UvAnimRotation'] ?? 0.0);
 
     const mtoonExtension: V1MToonSchema.VRMCMaterialsMToon = {
       specVersion: '1.0',
