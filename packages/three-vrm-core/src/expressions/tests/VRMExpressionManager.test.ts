@@ -38,4 +38,42 @@ describe('VRMExpressionManager', () => {
       expect(manager.getExpression('ih')).toBe(ih);
     });
   });
+
+  describe('update', () => {
+    const cases = [
+      ['blink', 'overrideBlink'],
+      ['lookUp', 'overrideLookAt'],
+      ['aa', 'overrideMouth'],
+    ] as const;
+
+    it.each(cases)('overrides %s by %s of another kind of expression', (name, override) => {
+      const manager = new VRMExpressionManager();
+      const happy = new VRMExpression('happy');
+      const expression = new VRMExpression(name);
+      manager.registerExpression(happy);
+      manager.registerExpression(expression);
+
+      happy.weight = 0.25;
+      happy[override] = 'blend';
+
+      const spy = vi.spyOn(expression, 'applyWeight');
+      manager.update();
+
+      expect(spy).toHaveBeenCalledWith({ multiplier: 0.75 });
+    });
+
+    it.each(cases)('does not override %s by %s of the same kind of expression', (name, override) => {
+      const manager = new VRMExpressionManager();
+      const expression = new VRMExpression(name);
+      manager.registerExpression(expression);
+
+      expression.weight = 1.0;
+      expression[override] = 'block';
+
+      const spy = vi.spyOn(expression, 'applyWeight');
+      manager.update();
+
+      expect(spy).toHaveBeenCalledWith({ multiplier: 1.0 });
+    });
+  });
 });
