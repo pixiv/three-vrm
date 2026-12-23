@@ -767,14 +767,14 @@ void main() {
   #endif
 
   // -- MToon: rim lighting -----------------------------------------
-  vec3 viewDir = normalize( vViewPosition );
+  vec3 viewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
 
   #ifndef PHYSICALLY_CORRECT_LIGHTS
     reflectedLight.directSpecular /= PI;
   #endif
   vec3 rimMix = mix( vec3( 1.0 ), reflectedLight.directSpecular, rimLightingMixFactor );
 
-  vec3 rim = parametricRimColorFactor * pow( saturate( 1.0 - dot( viewDir, normal ) + parametricRimLiftFactor ), parametricRimFresnelPowerFactor );
+  vec3 rim = parametricRimColorFactor * pow( saturate( 1.0 - dot( viewDir, normal ) + parametricRimLiftFactor ), max( parametricRimFresnelPowerFactor, EPSILON ) );
 
   #ifdef USE_MATCAPTEXTURE
     {
