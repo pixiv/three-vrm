@@ -10,6 +10,7 @@ import { arrayChunk } from './utils/arrayChunk.js';
 const MAT4_IDENTITY = /*@__PURE__*/ new THREE.Matrix4();
 
 const _v3A = /*@__PURE__*/ new THREE.Vector3();
+const _mat3A = /*@__PURE__*/ new THREE.Matrix3();
 const _quatA = /*@__PURE__*/ new THREE.Quaternion();
 const _quatB = /*@__PURE__*/ new THREE.Quaternion();
 const _quatC = /*@__PURE__*/ new THREE.Quaternion();
@@ -221,10 +222,22 @@ export class VRMAnimationLoaderPlugin implements GLTFLoaderPlugin {
             );
           } else {
             const hipsParentWorldMatrix = worldMatrixMap.get('hipsParent')!;
+            _mat3A.setFromMatrix4(hipsParentWorldMatrix);
 
-            const trackValues = arrayChunk(origTrack.values, 3).flatMap((v) =>
-              _v3A.fromArray(v).applyMatrix4(hipsParentWorldMatrix).toArray(),
-            );
+            // A key of CUBICSPLINE is [inTangent, value, outTangent]. Tangents must not be translated
+            const isCubicSpline = origTrack.values.length === origTrack.times.length * 9;
+
+            const trackValues = arrayChunk(origTrack.values, 3).flatMap((v, i) => {
+              _v3A.fromArray(v);
+
+              if (isCubicSpline && i % 3 !== 1) {
+                _v3A.applyMatrix3(_mat3A);
+              } else {
+                _v3A.applyMatrix4(hipsParentWorldMatrix);
+              }
+
+              return _v3A.toArray();
+            });
 
             const track = origTrack.clone();
             track.values = new Float32Array(trackValues);
