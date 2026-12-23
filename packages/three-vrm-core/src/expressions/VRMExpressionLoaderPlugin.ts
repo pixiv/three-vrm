@@ -408,6 +408,33 @@ export class VRMExpressionLoaderPlugin implements GLTFLoaderPlugin {
                 return;
               }
 
+              // TextureTransformBind, horizontal only or vertical only
+              if (materialPropertyName === '_MainTex_ST_S' || materialPropertyName === '_MainTex_ST_T') {
+                // all the textures of a material share the same transform in VRM 0.x
+                const texture: THREE.Texture | null | undefined =
+                  (material as any).map ?? (material as any).emissiveMap;
+                const scale = texture?.repeat.clone() ?? new THREE.Vector2(1.0, 1.0);
+                const offset = texture?.offset.clone() ?? new THREE.Vector2(0.0, 0.0);
+
+                if (materialPropertyName === '_MainTex_ST_S') {
+                  scale.x = materialValue.targetValue![0];
+                  offset.x = materialValue.targetValue![2];
+                } else {
+                  scale.y = materialValue.targetValue![1];
+                  offset.y = 1.0 - materialValue.targetValue![3] - scale.y;
+                }
+
+                expression.addBind(
+                  new VRMExpressionTextureTransformBind({
+                    material,
+                    scale,
+                    offset,
+                  }),
+                );
+
+                return;
+              }
+
               // MaterialColorBind
               const materialColorType = v0ExpressionMaterialColorMap[materialPropertyName];
               if (materialColorType) {
