@@ -59,11 +59,10 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
       throw new Error('VRMLookAtLoaderPlugin: vrmHumanoid is undefined. VRMHumanoidLoaderPlugin have to be used first');
     }
 
-    const vrmExpressionManager = gltf.userData.vrmExpressionManager as VRMExpressionManager | undefined;
+    const vrmExpressionManager = gltf.userData.vrmExpressionManager as VRMExpressionManager | null | undefined;
 
-    if (vrmExpressionManager === null) {
-      return;
-    } else if (vrmExpressionManager === undefined) {
+    // vrmExpressionManager is null if the model doesn't have expressions
+    if (vrmExpressionManager === undefined) {
       throw new Error(
         'VRMLookAtLoaderPlugin: vrmExpressionManager is undefined. VRMExpressionLoaderPlugin have to be used first',
       );
@@ -77,14 +76,14 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
    *
    * @param gltf A parsed result of GLTF taken from GLTFLoader
    * @param humanoid A {@link VRMHumanoid} instance that represents the VRM
-   * @param expressions A {@link VRMExpressionManager} instance that represents the VRM
+   * @param expressions A {@link VRMExpressionManager} instance that represents the VRM. It can be `null` if the VRM doesn't have expressions
    */
   private async _import(
     gltf: GLTF,
     humanoid: VRMHumanoid | null,
     expressions: VRMExpressionManager | null,
   ): Promise<VRMLookAt | null> {
-    if (humanoid == null || expressions == null) {
+    if (humanoid == null) {
       return null;
     }
 
@@ -104,7 +103,7 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
   private async _v1Import(
     gltf: GLTF,
     humanoid: VRMHumanoid,
-    expressions: VRMExpressionManager,
+    expressions: VRMExpressionManager | null,
   ): Promise<VRMLookAt | null> {
     const json = this.parser.json as GLTFSchema.IGLTF;
 
@@ -140,6 +139,10 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
     let applier;
 
     if (schemaLookAt.type === 'expression') {
+      if (expressions == null) {
+        return null;
+      }
+
       applier = new VRMLookAtExpressionApplier(expressions, mapHI, mapHO, mapVD, mapVU);
     } else {
       applier = new VRMLookAtBoneApplier(humanoid, mapHI, mapHO, mapVD, mapVU);
@@ -175,7 +178,7 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
   private async _v0Import(
     gltf: GLTF,
     humanoid: VRMHumanoid,
-    expressions: VRMExpressionManager,
+    expressions: VRMExpressionManager | null,
   ): Promise<VRMLookAt | null> {
     const json = this.parser.json as GLTFSchema.IGLTF;
 
@@ -200,6 +203,10 @@ export class VRMLookAtLoaderPlugin implements GLTFLoaderPlugin {
     let applier;
 
     if (schemaFirstPerson.lookAtTypeName === 'BlendShape') {
+      if (expressions == null) {
+        return null;
+      }
+
       applier = new VRMLookAtExpressionApplier(expressions, mapHI, mapHO, mapVD, mapVU);
     } else {
       applier = new VRMLookAtBoneApplier(humanoid, mapHI, mapHO, mapVD, mapVU);
