@@ -166,6 +166,14 @@ describe('VRMLookAt', () => {
         const actual = lookAt.getLookAtWorldDirection(new THREE.Vector3());
         expect(actual).toBeCloseToVector3(VEC3_POSITIVE_X);
       });
+
+      it('returns the direction toward the target after lookAt', () => {
+        const direction = new THREE.Vector3(2.0, 1.0, 3.0).normalize();
+        lookAt.lookAt(lookAt.getLookAtWorldPosition(new THREE.Vector3()).add(direction));
+
+        const actual = lookAt.getLookAtWorldDirection(new THREE.Vector3());
+        expect(actual).toBeCloseToVector3(direction);
+      });
     });
   });
 
