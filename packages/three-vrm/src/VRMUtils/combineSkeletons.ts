@@ -112,6 +112,13 @@ export function combineSkeletons(root: THREE.Object3D): void {
       // if we don't have a remapped skin index attribute, create one
       if (newSkinIndexAttr == null) {
         newSkinIndexAttr = skinIndexAttr.clone();
+
+        // Uint8Array cannot refer to more than 256 bones
+        if (newBones.length > 256 && newSkinIndexAttr.array.BYTES_PER_ELEMENT === 1) {
+          const array = new Uint16Array(newSkinIndexAttr.array);
+          newSkinIndexAttr = new THREE.BufferAttribute(array, newSkinIndexAttr.itemSize);
+        }
+
         remapSkinIndexAttribute(newSkinIndexAttr, bones, newBones);
         cache.set(key, newSkinIndexAttr);
       }
