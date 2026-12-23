@@ -391,7 +391,9 @@ void main() {
 
   #endif
 
-  #ifdef USE_NORMALMAP_TANGENTSPACE
+  // COMPAT: pre-r151
+  // USE_NORMALMAP_TANGENTSPACE used to be TANGENTSPACE_NORMALMAP in pre-r151
+  #if defined( USE_NORMALMAP_TANGENTSPACE ) || ( defined( TANGENTSPACE_NORMALMAP ) && defined( USE_TANGENT ) )
 
     #ifdef USE_TANGENT
 

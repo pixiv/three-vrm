@@ -2,11 +2,8 @@
 
 varying vec3 vViewPosition;
 
-#ifndef FLAT_SHADED
-  varying vec3 vNormal;
-#endif
-
 #include <common>
+#include <normal_pars_vertex>
 
 // #include <uv_pars_vertex>
 #ifdef MTOON_USE_UV
@@ -77,9 +74,7 @@ void main() {
 
   #include <defaultnormal_vertex>
 
-  #ifndef FLAT_SHADED // Normal computed with derivatives when FLAT_SHADED
-    vNormal = normalize( transformedNormal );
-  #endif
+  #include <normal_vertex>
 
   #include <begin_vertex>
 
