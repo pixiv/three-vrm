@@ -326,6 +326,13 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
     return ret;
   }
 
+  public setupOutgoingLight(): THREE.Node {
+    // `MToonLightingModel` is not used when there are no lights, but the rim lighting must be shown
+    const rim = parametricRim.add(matcap).mul(rimMultiply).mul(rimLightingMix.oneMinus());
+
+    return (super.setupOutgoingLight() as THREE.Node<'vec3'>).add(rim);
+  }
+
   public setupOutput(builder: THREE.NodeBuilder, outputNode: THREE.Node<'vec4'>): THREE.Node<'vec4'> {
     // mix or set outline color
     if (this.isOutline && this.outlineWidthMode !== MToonMaterialOutlineWidthMode.None) {
