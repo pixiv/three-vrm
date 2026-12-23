@@ -103,7 +103,8 @@ void main() {
     #endif
 
     #ifdef OUTLINE_WIDTH_SCREEN
-      outlineOffset *= vViewPosition.z / projectionMatrix[ 1 ].y;
+      // the height of the clip space is 2.0
+      outlineOffset *= 2.0 * gl_Position.w / projectionMatrix[ 1 ].y;
     #endif
 
     gl_Position = projectionMatrix * modelViewMatrix * vec4( outlineOffset + transformed, 1.0 );

@@ -190,9 +190,9 @@ export class VRMMaterialsV0CompatPlugin implements GLTFLoaderPlugin {
       materialProperties.floatProperties?.['_OutlineWidthMode'] ?? 0
     ] as V1MToonSchema.MaterialsMToonOutlineWidthMode;
 
-    // // v0 outlineWidthFactor is in centimeter
+    // // v0 outlineWidthFactor is in centimeter, or a percentage of half the screen height
     let outlineWidthFactor = materialProperties.floatProperties?.['_OutlineWidth'] ?? 0.0;
-    outlineWidthFactor = 0.01 * outlineWidthFactor;
+    outlineWidthFactor = (outlineWidthMode === 'screenCoordinates' ? 0.005 : 0.01) * outlineWidthFactor;
 
     const outlineWidthMultiplyTextureIndex = materialProperties.textureProperties?.['_OutlineWidthTexture'];
     const outlineWidthMultiplyTexture =

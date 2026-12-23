@@ -371,10 +371,12 @@ export class MToonNodeMaterial extends THREE.NodeMaterial {
         // because using `positionView` here will make it calculate the `positionView` earlier
         // and it won't be calculated again after setting the `positionNode`
         const tempPositionView = modelViewMatrix.mul(positionLocal);
+        const tempPositionClip = cameraProjectionMatrix.mul(tempPositionView);
 
+        // the height of the clip space is 2.0
         // See about the type assertion: https://github.com/three-types/three-ts-types/pull/1123
         this.positionNode = (this.positionNode as THREE.Node<'vec3'>).add(
-          outlineOffset.div(clipScale).mul(tempPositionView.z.negate()),
+          outlineOffset.mul(2.0).div(clipScale).mul(tempPositionClip.w),
         );
       }
 
