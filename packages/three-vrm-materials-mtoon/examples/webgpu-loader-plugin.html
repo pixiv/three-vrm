@@ -209,8 +209,6 @@
 
 			function animate() {
 
-				requestAnimationFrame( animate );
-
 				timer.update();
 				const deltaTime = timer.getDelta();
 				const elapsedTime = timer.getElapsed();
@@ -231,11 +229,11 @@
 
 				}
 
-				renderer.renderAsync( scene, camera );
+				renderer.render( scene, camera );
 
 			}
 
-			animate();
+			renderer.setAnimationLoop( animate );
 
 			// dnd handler
 			window.addEventListener( 'dragover', function ( event ) {
