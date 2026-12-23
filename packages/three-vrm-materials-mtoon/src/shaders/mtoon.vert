@@ -106,7 +106,13 @@ void main() {
       outlineOffset *= vViewPosition.z / projectionMatrix[ 1 ].y;
     #endif
 
-    gl_Position = projectionMatrix * modelViewMatrix * vec4( outlineOffset + transformed, 1.0 );
+    vec4 outlinePosition = vec4( outlineOffset + transformed, 1.0 );
+
+    #ifdef USE_INSTANCING
+      outlinePosition = instanceMatrix * outlinePosition;
+    #endif
+
+    gl_Position = projectionMatrix * modelViewMatrix * outlinePosition;
 
     gl_Position.z += 1E-6 * gl_Position.w; // anti-artifact magic
   #endif
