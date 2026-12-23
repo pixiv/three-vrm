@@ -767,7 +767,7 @@ void main() {
   #endif
 
   // -- MToon: rim lighting -----------------------------------------
-  vec3 viewDir = normalize( vViewPosition );
+  vec3 viewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
 
   #ifndef PHYSICALLY_CORRECT_LIGHTS
     reflectedLight.directSpecular /= PI;
