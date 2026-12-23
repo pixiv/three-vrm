@@ -4,9 +4,9 @@ import type { SpringBoneColliderShape } from './SpringBoneColliderShape';
  * collider definition for SpringBone
  */
 export interface SpringBoneCollider {
-  node?: number;
+  node: number;
 
-  shape?: SpringBoneColliderShape;
+  shape: SpringBoneColliderShape;
 
   extensions?: { [name: string]: any };
   extras?: any;

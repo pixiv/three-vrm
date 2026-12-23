@@ -10,17 +10,17 @@ export interface SpringBoneJoint {
   /**
    * The radius of spring sphere.
    */
-  hitRadius: number;
+  hitRadius?: number;
 
   /**
    * The force to return to the initial pose.
    */
-  stiffness: number;
+  stiffness?: number;
 
   /**
    * Gravitational acceleration.
    */
-  gravityPower: number;
+  gravityPower?: number;
 
   /**
    * gravityDir
@@ -30,7 +30,7 @@ export interface SpringBoneJoint {
   /**
    * Air resistance. Deceleration force.
    */
-  dragForce: number;
+  dragForce?: number;
 
   extensions?: { [name: string]: any };
   extras?: any;
