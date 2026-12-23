@@ -4,7 +4,7 @@
 export interface SpringBoneColliderGroup {
   name?: string;
 
-  colliders?: number[];
+  colliders: number[];
 
   extensions?: { [name: string]: any };
   extras?: any;
