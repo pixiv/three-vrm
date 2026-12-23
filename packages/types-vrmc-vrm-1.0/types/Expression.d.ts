@@ -9,14 +9,14 @@ import type { ExpressionTextureTransformBind } from './ExpressionTextureTransfor
  */
 export interface Expression {
   /**
-   * Use only if the preset is custom. Unique within the model
+   * @deprecated In VRM 1.0, the custom expression name is the key in `expressions.custom`.
    */
   name?: string;
 
   /**
-   * Functions of Expression
+   * @deprecated In VRM 1.0, the preset name is the key in `expressions.preset`.
    */
-  preset: ExpressionPresetName;
+  preset?: ExpressionPresetName;
 
   /**
    * Specify a morph target
