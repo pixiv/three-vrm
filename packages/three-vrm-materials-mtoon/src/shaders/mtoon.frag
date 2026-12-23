@@ -575,7 +575,8 @@ void main() {
       #endif
 
       shadow = 1.0;
-      #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
+      // COMPAT: r182+ does not support VSM shadow maps for point lights
+      #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS ) && ( THREE_VRM_THREE_REVISION < 182 || ! defined( SHADOWMAP_TYPE_VSM ) )
       pointLightShadow = pointLightShadows[ i ];
       // COMPAT: pre-r166
       // r166 introduced shadowIntensity
