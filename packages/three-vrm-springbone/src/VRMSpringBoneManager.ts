@@ -70,6 +70,9 @@ export class VRMSpringBoneManager {
     }
     objectSet.add(joint);
 
+    // the matrix is computed by the spring bone, so the automatic update of Three.js is not needed
+    joint.bone.matrixAutoUpdate = false;
+
     this._isSortedJointsDirty = true;
   }
 
@@ -87,6 +90,10 @@ export class VRMSpringBoneManager {
 
     const objectSet = this._objectSpringBonesMap.get(joint.bone)!;
     objectSet.delete(joint);
+
+    if (objectSet.size === 0) {
+      joint.bone.matrixAutoUpdate = true;
+    }
 
     this._isSortedJointsDirty = true;
   }
