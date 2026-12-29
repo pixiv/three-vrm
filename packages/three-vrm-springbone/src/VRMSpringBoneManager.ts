@@ -101,28 +101,26 @@ export class VRMSpringBoneManager {
   }
 
   public setInitState(): void {
-    this._sortJoints();
-
-    for (let i = 0; i < this._sortedJoints.length; i++) {
-      const springBone = this._sortedJoints[i];
-      springBone.bone.updateMatrix();
-      springBone.bone.updateWorldMatrix(false, false);
-      springBone.setInitState();
-    }
+    this._processJoints((joint) => joint.setInitState());
   }
 
   public reset(): void {
-    this._sortJoints();
-
-    for (let i = 0; i < this._sortedJoints.length; i++) {
-      const springBone = this._sortedJoints[i];
-      springBone.bone.updateMatrix();
-      springBone.bone.updateWorldMatrix(false, false);
-      springBone.reset();
-    }
+    this._processJoints((joint) => joint.reset());
   }
 
   public update(delta: number): void {
+    this._processJoints((joint) => joint.update(delta));
+  }
+
+  /**
+   * Calls the callback for every joint in the order of dependencies.
+   *
+   * The joints read the world matrices of their bone, child, center, and colliders,
+   * so this method keeps the world matrices of the relevant objects up to date.
+   *
+   * @param callback A function called for each joint
+   */
+  private _processJoints(callback: (joint: VRMSpringBoneJoint) => void): void {
     this._sortJoints();
 
     for (let i = 0; i < this._ancestors.length; i++) {
@@ -130,11 +128,10 @@ export class VRMSpringBoneManager {
     }
 
     for (let i = 0; i < this._sortedJoints.length; i++) {
-      // update the springbone
       const springBone = this._sortedJoints[i];
       springBone.bone.updateMatrix();
       springBone.bone.updateWorldMatrix(false, false);
-      springBone.update(delta);
+      callback(springBone);
 
       // update children world matrices
       // it is required when the spring bone chain is sparse
