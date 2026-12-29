@@ -21,6 +21,12 @@ export class VRMSpringBoneCollider extends THREE.Object3D {
     this.shape = shape;
   }
 
+  public updateMatrixWorld(force?: boolean): void {
+    super.updateMatrixWorld(force);
+
+    updateColliderMatrix(this.colliderMatrix, this.matrixWorld, this.shape.offset);
+  }
+
   public updateWorldMatrix(updateParents: boolean, updateChildren: boolean): void {
     super.updateWorldMatrix(updateParents, updateChildren);
 
