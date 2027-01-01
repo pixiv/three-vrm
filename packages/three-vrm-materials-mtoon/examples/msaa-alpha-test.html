@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>MToon alpha test with multisampling</title>
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+					"@pixiv/three-vrm-materials-mtoon": "../lib/three-vrm-materials-mtoon.module.js"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<p id="result">Checking alpha coverage…</p>
+		<script type="module">
+			import * as THREE from 'three';
+			import { MToonMaterial } from '@pixiv/three-vrm-materials-mtoon';
+
+			const renderer = new THREE.WebGLRenderer( { antialias: true } );
+			renderer.setSize( 16, 16 );
+			renderer.setClearColor( 0x0000ff );
+			const gl = renderer.getContext();
+			const scene = new THREE.Scene();
+			const camera = new THREE.OrthographicCamera( 0, 16, 16, 0, 0.1, 10 );
+			camera.position.z = 1;
+
+			// Only the right half of this two-texel map is opaque.
+			const map = new THREE.DataTexture( new Uint8Array( [ 255, 0, 0, 0, 255, 0, 0, 255 ] ), 2, 1 );
+			map.needsUpdate = true;
+			const material = new MToonMaterial( { map, alphaTest: 0.5 } );
+			const geometry = new THREE.BufferGeometry();
+			geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( [ 8, 1, 0, 8.25, 8, 0, 8, 15, 0 ], 3 ) );
+			geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( [ 0.125, 0.5, 0.375, 0.5, 0.125, 0.5 ], 2 ) );
+			geometry.computeVertexNormals();
+			scene.add( new THREE.Mesh( geometry, material ) );
+
+			// A pixel center can lie outside this narrow triangle even if some samples are covered.
+			// At offset 0 all three vertices are in the transparent texel. At 0.5 they are in the opaque one.
+			function countPixels( offset ) {
+
+				map.offset.x = offset;
+				material.update( 0 );
+				renderer.render( scene, camera );
+				const pixels = new Uint8Array( 16 * 16 * 4 );
+				gl.readPixels( 0, 0, 16, 16, gl.RGBA, gl.UNSIGNED_BYTE, pixels );
+				return pixels.filter( ( value, i ) => i % 4 === 2 && value < 255 ).length;
+
+			}
+
+			const visible = countPixels( 0.5 );
+			const masked = countPixels( 0 );
+			const result = document.getElementById( 'result' );
+
+			if ( gl.getParameter( gl.SAMPLES ) < 2 || ! visible ) {
+
+				result.textContent = 'Skipped. No covered MSAA sample on this device.';
+
+			} else {
+
+				result.textContent = `${ masked ? 'FAIL' : 'PASS' } — ${ visible } visible, ${ masked } masked pixels drawn.`;
+
+			}
+		</script>
+	</body>
+</html>

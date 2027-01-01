@@ -58,6 +58,10 @@ uniform float uvAnimationRotationPhase;
 
 // #include <uv_pars_fragment>
 #if ( defined( MTOON_USE_UV ) && !defined( MTOON_UVS_VERTEX_ONLY ) )
+  // With MSAA the pixel center can lie outside a narrow triangle and sample an unrelated alpha texel.
+  #if defined( MTOON_ALPHA_TEST_UV ) && __VERSION__ >= 300
+    centroid
+  #endif
   varying vec2 vUv;
 #endif
 

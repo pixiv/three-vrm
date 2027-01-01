@@ -10,6 +10,9 @@ varying vec3 vViewPosition;
 
 // #include <uv_pars_vertex>
 #ifdef MTOON_USE_UV
+  #if defined( MTOON_ALPHA_TEST_UV ) && __VERSION__ >= 300
+    centroid
+  #endif
   varying vec2 vUv;
 
   // COMPAT: pre-r151 uses a common uvTransform

@@ -595,6 +595,8 @@ export class MToonMaterial extends THREE.ShaderMaterial {
       OUTLINE: this._isOutline,
       MTOON_USE_UV: useUvInVert || useUvInFrag, // we can't use `USE_UV` , it will be redefined in WebGLProgram.js
       MTOON_UVS_VERTEX_ONLY: useUvInVert && !useUvInFrag,
+      // Three.js defines USE_ALPHATEST only in the fragment shader. Interpolation must match both stages.
+      MTOON_ALPHA_TEST_UV: this.map !== null && this.alphaTest > 0,
       V0_COMPAT_SHADE: this._v0CompatShade,
       USE_SHADEMULTIPLYTEXTURE: this.shadeMultiplyTexture !== null,
       USE_SHADINGSHIFTTEXTURE: this.shadingShiftTexture !== null,
